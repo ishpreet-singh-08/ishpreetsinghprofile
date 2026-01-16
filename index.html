@@ -1,0 +1,4579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Name - Portfolio</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+        
+        :root {
+            --spacing-unit: 8px;
+            --color-bg: #0F0F0F;
+            --color-surface: #1A1A1A;
+            --color-accent: #3B82F6;
+            --color-text-primary: #FFFFFF;
+            --color-text-secondary: #A3A3A3;
+            --color-border: #262626;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Typography System */
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+        
+        h1 { font-size: clamp(48px, 8vw, 72px); letter-spacing: -0.02em; }
+        h2 { font-size: clamp(36px, 5vw, 48px); letter-spacing: -0.01em; }
+        h3 { font-size: clamp(20px, 3vw, 24px); }
+        
+        p { 
+            font-size: 16px; 
+            line-height: 1.7;
+            color: var(--color-text-secondary);
+        }
+        
+        /* Layout Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 calc(var(--spacing-unit) * 3);
+        }
+        
+        /* Header Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(15, 15, 15, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-border);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: calc(var(--spacing-unit) * 3) calc(var(--spacing-unit) * 3);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: calc(var(--spacing-unit) * 4);
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--color-text-primary);
+        }
+        
+        /* Section Spacing */
+        section {
+            padding: calc(var(--spacing-unit) * 15) 0;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: calc(var(--spacing-unit) * 10);
+        }
+        
+        .hero-content {
+            max-width: 800px;
+        }
+        
+        .hero-eyebrow {
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: calc(var(--spacing-unit) * 3);
+        }
+        
+        .hero h1 {
+            margin-bottom: calc(var(--spacing-unit) * 4);
+        }
+        
+        .hero-description {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: calc(var(--spacing-unit) * 6);
+            max-width: 600px;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: calc(var(--spacing-unit) * 1.5);
+            padding: calc(var(--spacing-unit) * 2) calc(var(--spacing-unit) * 4);
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        
+        .btn-primary {
+            background: var(--color-accent);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2563EB;
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            color: var(--color-text-primary);
+            border-color: var(--color-border);
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--color-accent);
+        }
+        
+        /* Section Headers */
+        .section-header {
+            margin-bottom: calc(var(--spacing-unit) * 8);
+        }
+        
+        .section-eyebrow {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: calc(var(--spacing-unit) * 2);
+        }
+        
+        /* Cards */
+        .card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: calc(var(--spacing-unit) * 4);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            border-color: var(--color-accent);
+            transform: translateY(-2px);
+        }
+        
+        /* Grid System */
+        .grid {
+            display: grid;
+            gap: calc(var(--spacing-unit) * 3);
+        }
+        
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+        
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+        
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: calc(var(--spacing-unit) * 3);
+        }
+        
+        .skill-category h3 {
+            margin-bottom: calc(var(--spacing-unit) * 3);
+            font-size: 18px;
+        }
+        
+        .skill-list {
+            list-style: none;
+        }
+        
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: calc(var(--spacing-unit) * 2) 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+        
+        .skill-item:last-child {
+            border-bottom: none;
+        }
+        
+        .skill-name {
+            font-size: 14px;
+            color: var(--color-text-primary);
+        }
+        
+        .skill-level {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+        }
+        
+        /* Projects */
+        .project-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .project-card:hover {
+            border-color: var(--color-accent);
+        }
+        
+        .project-image {
+            width: 100%;
+            height: 240px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+        
+        .project-content {
+            padding: calc(var(--spacing-unit) * 4);
+        }
+        
+        .project-title {
+            font-size: 20px;
+            margin-bottom: calc(var(--spacing-unit) * 2);
+        }
+        
+        .project-description {
+            font-size: 14px;
+            margin-bottom: calc(var(--spacing-unit) * 3);
+        }
+        
+        .project-tags {
+            display: flex;
+            gap: calc(var(--spacing-unit) * 1);
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            font-size: 12px;
+            padding: calc(var(--spacing-unit) * 0.5) calc(var(--spacing-unit) * 1.5);
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--color-accent);
+            border-radius: 4px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        
+        /* Contact Section */
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: calc(var(--spacing-unit) * 2);
+            margin-top: calc(var(--spacing-unit) * 6);
+            flex-wrap: wrap;
+        }
+        
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--color-border);
+            padding: calc(var(--spacing-unit) * 6) 0;
+            text-align: center;
+        }
+        
+        footer p {
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: calc(var(--spacing-unit) * 2);
+            }
+            
+            .nav-links a {
+                font-size: 13px;
+            }
+            
+            section {
+                padding: calc(var(--spacing-unit) * 10) 0;
+            }
+        }
+        
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: calc(var(--spacing-unit) * 4);
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--color-border);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: calc(var(--spacing-unit) * 4);
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: calc(var(--spacing-unit) * -4.75);
+            top: calc(var(--spacing-unit) * 3);
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--color-accent);
+            border: 2px solid var(--color-bg);
+        }
+        
+        .timeline-date {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--color-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: calc(var(--spacing-unit) * 1);
+        }
+        
+        .timeline-title {
+            font-size: 20px;
+            margin-bottom: calc(var(--spacing-unit) * 0.5);
+        }
+        
+        .timeline-company {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            margin-bottom: calc(var(--spacing-unit) * 2);
+        }
+        
+        .timeline-description {
+            font-size: 15px;
+            line-height: 1.7;
+        }
+        
+        /* Achievements */
+        .achievement-card {
+            text-align: center;
+        }
+        
+        .achievement-icon {
+            font-size: 48px;
+            margin-bottom: calc(var(--spacing-unit) * 2);
+        }
+        
+        .achievement-card h3 {
+            font-size: 20px;
+            margin-bottom: calc(var(--spacing-unit) * 1);
+        }
+        
+        .achievement-position {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-accent);
+            margin-bottom: calc(var(--spacing-unit) * 2);
+        }
+        
+        .achievement-card p:last-child {
+            font-size: 14px;
+        }
+        
+        /* Portfolio Gallery */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: calc(var(--spacing-unit) * 3);
+        }
+        
+        .portfolio-item {
+            padding: 0;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .portfolio-image {
+            height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .portfolio-item:hover .portfolio-image {
+            transform: scale(1.05);
+        }
+        
+        .portfolio-info {
+            padding: calc(var(--spacing-unit) * 3);
+        }
+        
+        .portfolio-info h3 {
+            font-size: 18px;
+            margin-bottom: calc(var(--spacing-unit) * 0.5);
+        }
+        
+        .portfolio-info p {
+            font-size: 14px;
+        }
+        
+        /* Portfolio Filters */
+        .portfolio-filters {
+            display: flex;
+            gap: calc(var(--spacing-unit) * 1.5);
+            margin-bottom: calc(var(--spacing-unit) * 5);
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: calc(var(--spacing-unit) * 1.25) calc(var(--spacing-unit) * 3);
+            background: transparent;
+            border: 1px solid var(--color-border);
+            color: var(--color-text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn:hover {
+            border-color: var(--color-text-secondary);
+            color: var(--color-text-primary);
+        }
+        
+        .filter-btn.active {
+            background: var(--color-text-primary);
+            border-color: var(--color-text-primary);
+            color: var(--color-bg);
+        }
+        
+        /* Portfolio Masonry Grid */
+        .portfolio-masonry {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 200px;
+            gap: calc(var(--spacing-unit) * 2);
+        }
+        
+        @media (max-width: 1024px) {
+            .portfolio-masonry {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .portfolio-masonry {
+                grid-template-columns: repeat(2, 1fr);
+                grid-auto-rows: 180px;
+            }
+            
+            .portfolio-piece.tall,
+            .portfolio-piece.wide {
+                grid-row: span 1;
+                grid-column: span 1;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .portfolio-masonry {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .portfolio-piece {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .portfolio-piece.tall {
+            grid-row: span 2;
+        }
+        
+        .portfolio-piece.wide {
+            grid-column: span 2;
+        }
+        
+        .portfolio-img {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.5s ease;
+        }
+        
+        .img-placeholder {
+            font-size: 32px;
+            opacity: 0.3;
+        }
+        
+        .portfolio-piece:hover .portfolio-img {
+            transform: scale(1.1);
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 50%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: calc(var(--spacing-unit) * 3);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .portfolio-piece:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        
+        .portfolio-cat {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: calc(var(--spacing-unit) * 1);
+        }
+        
+        .portfolio-overlay h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--color-text-primary);
+        }
+        
+        .portfolio-overlay p {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+        }
+        
+        .portfolio-piece.hidden {
+            display: none;
+        }
+        
+        /* Portfolio CTA */
+        .portfolio-cta {
+            margin-top: calc(var(--spacing-unit) * 6);
+            padding-top: calc(var(--spacing-unit) * 6);
+            border-top: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: calc(var(--spacing-unit) * 3);
+            flex-wrap: wrap;
+        }
+        
+        .portfolio-cta p {
+            font-size: 15px;
+            color: var(--color-text-secondary);
+        }
+        
+        /* Blog */
+        .blog-card {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: calc(var(--spacing-unit) * 2);
+        }
+        
+        .blog-date {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+        }
+        
+        .blog-category {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-accent);
+            padding: calc(var(--spacing-unit) * 0.5) calc(var(--spacing-unit) * 1.5);
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 4px;
+        }
+        
+        .blog-title {
+            font-size: 18px;
+            margin-bottom: calc(var(--spacing-unit) * 2);
+        }
+        
+        .blog-excerpt {
+            font-size: 14px;
+            margin-bottom: calc(var(--spacing-unit) * 3);
+            flex: 1;
+        }
+        
+        .blog-link {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-accent);
+            text-decoration: none;
+            transition: gap 0.3s ease;
+        }
+        
+        .blog-link:hover {
+            gap: calc(var(--spacing-unit) * 1);
+        }
+        
+        /* Subtle animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.6s ease forwards;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* New Skills Grid */
+        .skills-grid-new {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: calc(var(--spacing-unit) * 3);
+        }
+        
+        @media (max-width: 900px) {
+            .skills-grid-new {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .skill-category-new {
+            padding: calc(var(--spacing-unit) * 4);
+        }
+        
+        .skill-category-header {
+            display: flex;
+            align-items: center;
+            gap: calc(var(--spacing-unit) * 2);
+            margin-bottom: calc(var(--spacing-unit) * 1);
+        }
+        
+        .skill-category-header h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .skill-icon {
+            font-size: 24px;
+        }
+        
+        .skill-category-desc {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            margin-bottom: calc(var(--spacing-unit) * 3);
+            padding-bottom: calc(var(--spacing-unit) * 3);
+            border-bottom: 1px solid var(--color-border);
+        }
+        
+        .skill-list-new {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: calc(var(--spacing-unit) * 1.5);
+        }
+        
+        .skill-list-new li {
+            font-size: 15px;
+            color: var(--color-text-primary);
+            padding-left: calc(var(--spacing-unit) * 2.5);
+            position: relative;
+        }
+        
+        .skill-list-new li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 6px;
+            height: 6px;
+            background: var(--color-accent);
+            border-radius: 50%;
+        }
+        
+        /* Featured Projects */
+        .project-featured {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: calc(var(--spacing-unit) * 6);
+            margin-bottom: calc(var(--spacing-unit) * 8);
+            padding-bottom: calc(var(--spacing-unit) * 8);
+            border-bottom: 1px solid var(--color-border);
+            align-items: center;
+        }
+        
+        .project-featured:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .project-featured.reverse {
+            grid-template-columns: 1.2fr 1fr;
+        }
+        
+        .project-featured.reverse .project-media {
+            order: 2;
+        }
+        
+        .project-featured.reverse .project-details {
+            order: 1;
+        }
+        
+        @media (max-width: 900px) {
+            .project-featured,
+            .project-featured.reverse {
+                grid-template-columns: 1fr;
+            }
+            
+            .project-featured.reverse .project-media,
+            .project-featured.reverse .project-details {
+                order: unset;
+            }
+        }
+        
+        .project-media-placeholder {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            border-radius: 8px;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: calc(var(--spacing-unit) * 1);
+            border: 1px solid var(--color-border);
+        }
+        
+        .project-media-placeholder span {
+            font-size: 48px;
+        }
+        
+        .project-media-placeholder p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.6);
+        }
+        
+        .project-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: calc(var(--spacing-unit) * 1.5);
+        }
+        
+        .project-details h3 {
+            font-size: 28px;
+            margin-bottom: calc(var(--spacing-unit) * 3);
+        }
+        
+        .project-problem,
+        .project-solution {
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: calc(var(--spacing-unit) * 2);
+            color: var(--color-text-secondary);
+        }
+        
+        .project-problem strong,
+        .project-solution strong {
+            color: var(--color-text-primary);
+        }
+        
+        .project-details .project-tags {
+            margin-top: calc(var(--spacing-unit) * 3);
+            margin-bottom: calc(var(--spacing-unit) * 4);
+        }
+        
+        .project-results {
+            display: flex;
+            gap: calc(var(--spacing-unit) * 4);
+            padding-top: calc(var(--spacing-unit) * 3);
+            border-top: 1px solid var(--color-border);
+        }
+        
+        .result-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .result-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .result-label {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        /* Certifications */
+        .certification-card {
+            text-align: center;
+        }
+        
+        .cert-icon {
+            font-size: 48px;
+            margin-bottom: calc(var(--spacing-unit) * 2);
+        }
+        
+        .certification-card h3 {
+            font-size: 18px;
+            margin-bottom: calc(var(--spacing-unit) * 1);
+        }
+        
+        .cert-issuer {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-accent);
+            margin-bottom: calc(var(--spacing-unit) * 0.5);
+        }
+        
+        .cert-date {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+            margin-bottom: calc(var(--spacing-unit) * 2);
+        }
+        
+        .cert-desc {
+            font-size: 14px;
+        }
+        
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: calc(var(--spacing-unit) * 3);
+        }
+        
+        .testimonial-card {
+            position: relative;
+        }
+        
+        .testimonial-quote {
+            font-size: 80px;
+            line-height: 1;
+            color: var(--color-accent);
+            opacity: 0.2;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: calc(var(--spacing-unit) * 2);
+        }
+        
+        .testimonial-text {
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: calc(var(--spacing-unit) * 4);
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: calc(var(--spacing-unit) * 2);
+        }
+        
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            background: var(--color-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .author-info h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        
+        .author-info p {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+        }
+        
+        /* Contact Form */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: calc(var(--spacing-unit) * 8);
+        }
+        
+        @media (max-width: 900px) {
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: calc(var(--spacing-unit) * 3);
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: calc(var(--spacing-unit) * 1);
+        }
+        
+        .form-group label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-text-secondary);
+        }
+        
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: calc(var(--spacing-unit) * 2);
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            color: var(--color-text-primary);
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--color-accent);
+        }
+        
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .form-status {
+            font-size: 14px;
+            margin-top: calc(var(--spacing-unit) * 2);
+            text-align: center;
+        }
+        
+        .form-status.success {
+            color: #10b981;
+        }
+        
+        .form-status.error {
+            color: #ef4444;
+        }
+        
+        .contact-info {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: calc(var(--spacing-unit) * 4);
+        }
+        
+        .contact-info h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .contact-method {
+            display: flex;
+            align-items: flex-start;
+            gap: calc(var(--spacing-unit) * 2);
+            padding: calc(var(--spacing-unit) * 3) 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+        
+        .contact-method:last-child {
+            border-bottom: none;
+        }
+        
+        .contact-icon {
+            font-size: 24px;
+        }
+        
+        /* Scroll Progress Indicator */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-accent), #60a5fa);
+            z-index: 101;
+            transition: width 0.1s ease;
+        }
+        
+        /* Custom Cursor */
+        .custom-cursor {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            border: 2px solid var(--color-accent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: all 0.15s ease;
+            opacity: 0;
+        }
+        
+        .custom-cursor-dot {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background: var(--color-accent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: all 0.1s ease;
+            opacity: 0;
+        }
+        
+        .custom-cursor.active,
+        .custom-cursor-dot.active {
+            opacity: 1;
+        }
+        
+        .custom-cursor.hover {
+            width: 60px;
+            height: 60px;
+            background: rgba(59, 130, 246, 0.1);
+        }
+        
+        /* Section Visibility */
+        .section-visible {
+            display: block;
+        }
+        
+        .section-hidden {
+            display: none;
+        }
+        
+        /* Nav Hidden */
+        .nav-hidden {
+            display: none !important;
+        }
+        
+        /* Nav Right */
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        /* Theme Toggle */
+        .theme-toggle {
+            width: 40px;
+            height: 40px;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .theme-toggle:hover {
+            border-color: var(--color-accent);
+            transform: rotate(20deg);
+        }
+        
+        .theme-icon {
+            font-size: 18px;
+        }
+        
+        /* Light Mode */
+        body.light-mode {
+            --color-bg: #FAFAFA;
+            --color-surface: #FFFFFF;
+            --color-text-primary: #1A1A1A;
+            --color-text-secondary: #666666;
+            --color-border: #E5E5E5;
+        }
+        
+        body.light-mode header {
+            background: rgba(250, 250, 250, 0.9);
+        }
+        
+        body.light-mode .admin-panel,
+        body.light-mode .admin-overlay .admin-login {
+            background: #FFFFFF;
+        }
+        
+        body.light-mode .admin-input,
+        body.light-mode .admin-textarea {
+            background: #F5F5F5;
+        }
+        
+        /* Hamburger Menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 28px;
+            height: 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 200;
+        }
+        
+        .hamburger span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: var(--color-text-primary);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+        }
+        
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--color-bg);
+            z-index: 150;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .mobile-menu.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .mobile-nav-links {
+            list-style: none;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        
+        .mobile-nav-links a {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .mobile-nav-links a:hover {
+            color: var(--color-accent);
+        }
+        
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+        }
+        
+        /* Project Modal */
+        .project-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .project-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 40px;
+            height: 40px;
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 50%;
+            color: var(--color-text-primary);
+            font-size: 18px;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+        
+        .modal-close:hover {
+            background: #dc2626;
+            border-color: #dc2626;
+            color: white;
+        }
+        
+        .modal-body {
+            padding: 40px;
+        }
+        
+        .modal-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+        
+        .modal-placeholder {
+            width: 100%;
+            height: 300px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+        }
+        
+        .modal-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: 8px;
+        }
+        
+        .modal-title {
+            font-size: 32px;
+            margin-bottom: 24px;
+        }
+        
+        .modal-section {
+            margin-bottom: 24px;
+        }
+        
+        .modal-section h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-text-primary);
+            margin-bottom: 8px;
+        }
+        
+        .modal-section p {
+            font-size: 15px;
+            line-height: 1.7;
+        }
+        
+        .modal-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+        
+        .modal-results {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            padding: 24px;
+            background: var(--color-bg);
+            border-radius: 8px;
+        }
+        
+        .modal-result {
+            text-align: center;
+        }
+        
+        .modal-result-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: 4px;
+        }
+        
+        .modal-result-label {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        /* Skills with Progress Bars */
+        .skill-with-bar {
+            margin-bottom: 16px;
+        }
+        
+        .skill-bar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .skill-bar-name {
+            font-size: 14px;
+            color: var(--color-text-primary);
+        }
+        
+        .skill-bar-percent {
+            font-size: 12px;
+            color: var(--color-accent);
+            font-weight: 600;
+        }
+        
+        .skill-bar-track {
+            width: 100%;
+            height: 6px;
+            background: var(--color-bg);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .skill-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-accent), #60a5fa);
+            border-radius: 3px;
+            width: 0%;
+            transition: width 1s ease;
+        }
+        
+        .skill-bar-fill.animated {
+            width: var(--skill-level);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <nav>
+            <div class="logo">Your Name</div>
+            <ul class="nav-links" id="navLinks">
+                <li data-nav="about"><a href="#about">About</a></li>
+                <li data-nav="skills"><a href="#skills">Skills</a></li>
+                <li data-nav="experience"><a href="#experience">Experience</a></li>
+                <li data-nav="projects"><a href="#projects">Projects</a></li>
+                <li data-nav="achievements"><a href="#achievements">Achievements</a></li>
+                <li data-nav="certifications"><a href="#certifications">Certifications</a></li>
+                <li data-nav="testimonials"><a href="#testimonials">Testimonials</a></li>
+                <li data-nav="portfolio"><a href="#portfolio">Portfolio</a></li>
+                <li data-nav="blog"><a href="#blog">Blog</a></li>
+                <li data-nav="contact"><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-right">
+                <button class="theme-toggle" id="themeToggle" title="Toggle Light/Dark Mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul class="mobile-nav-links" id="mobileNavLinks">
+            <li data-nav="about"><a href="#about">About</a></li>
+            <li data-nav="skills"><a href="#skills">Skills</a></li>
+            <li data-nav="experience"><a href="#experience">Experience</a></li>
+            <li data-nav="projects"><a href="#projects">Projects</a></li>
+            <li data-nav="achievements"><a href="#achievements">Achievements</a></li>
+            <li data-nav="certifications"><a href="#certifications">Certifications</a></li>
+            <li data-nav="testimonials"><a href="#testimonials">Testimonials</a></li>
+            <li data-nav="portfolio"><a href="#portfolio">Portfolio</a></li>
+            <li data-nav="blog"><a href="#blog">Blog</a></li>
+            <li data-nav="contact"><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+    
+    <!-- Project Modal -->
+    <div class="project-modal" id="projectModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">✕</button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content fade-in">
+                <p class="hero-eyebrow">Class 12 Student</p>
+                <h1>Building digital experiences with purpose and precision</h1>
+                <p class="hero-description">
+                    A dedicated student passionate about computer science, web development, and creating 
+                    meaningful solutions through technology. Currently preparing for university while 
+                    building real-world projects.
+                </p>
+                <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                    <a href="#projects" class="btn btn-primary">View Projects</a>
+                    <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+                    <button id="downloadResumeBtn" class="btn btn-secondary">📄 Download Resume</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">About</p>
+                <h2>Who I Am</h2>
+            </div>
+            <div class="grid grid-2">
+                <div class="card">
+                    <h3 style="margin-bottom: 16px;">Background</h3>
+                    <p>
+                        I'm currently in Class 12, pursuing my education with a strong focus on 
+                        Computer Science and Mathematics. My journey in technology began with curiosity 
+                        about how things work, which evolved into a passion for creating digital solutions.
+                    </p>
+                </div>
+                <div class="card">
+                    <h3 style="margin-bottom: 16px;">Goals</h3>
+                    <p>
+                        My immediate goal is to secure admission to a top-tier university for Computer 
+                        Science. I'm also seeking internship opportunities to gain practical experience 
+                        and contribute to meaningful projects while continuing to expand my skill set.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Skills</p>
+                <h2>What I Bring to the Table</h2>
+            </div>
+            <div class="skills-grid-new">
+                <div class="card skill-category-new">
+                    <div class="skill-category-header">
+                        <span class="skill-icon">⚙️</span>
+                        <h3>Technical</h3>
+                    </div>
+                    <p class="skill-category-desc">Building systems that work while you sleep</p>
+                    <ul class="skill-list-new">
+                        <li>Python</li>
+                        <li>Web Development</li>
+                        <li>AI Tools & APIs</li>
+                        <li>Automation Scripts</li>
+                        <li>Linux</li>
+                        <li>Video Pipelines</li>
+                    </ul>
+                </div>
+                <div class="card skill-category-new">
+                    <div class="skill-category-header">
+                        <span class="skill-icon">🎨</span>
+                        <h3>Creative</h3>
+                    </div>
+                    <p class="skill-category-desc">Making things look good and feel right</p>
+                    <ul class="skill-list-new">
+                        <li>Photography</li>
+                        <li>Video Editing</li>
+                        <li>Brand Identity</li>
+                        <li>Content Creation</li>
+                        <li>Visual Storytelling</li>
+                        <li>Thumbnail Design</li>
+                    </ul>
+                </div>
+                <div class="card skill-category-new">
+                    <div class="skill-category-header">
+                        <span class="skill-icon">📈</span>
+                        <h3>Business</h3>
+                    </div>
+                    <p class="skill-category-desc">Understanding what makes things grow</p>
+                    <ul class="skill-list-new">
+                        <li>Lead Generation</li>
+                        <li>Social Media Growth</li>
+                        <li>Market Research</li>
+                        <li>Audience Building</li>
+                        <li>Content Strategy</li>
+                        <li>Analytics & Insights</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Experience</p>
+                <h2>Work & Learning</h2>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item card">
+                    <div class="timeline-date">Jan 2024 - Present</div>
+                    <h3 class="timeline-title">Web Development Intern</h3>
+                    <p class="timeline-company">Tech Startup Name</p>
+                    <p class="timeline-description">
+                        Building responsive web applications using React and Node.js. Collaborated with 
+                        the design team to implement new features and optimize existing codebase for 
+                        better performance. Reduced page load time by 40% through code optimization.
+                    </p>
+                    <div class="project-tags" style="margin-top: 16px;">
+                        <span class="tag">React</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Git</span>
+                    </div>
+                </div>
+                
+                <div class="timeline-item card">
+                    <div class="timeline-date">Sep 2023 - Dec 2023</div>
+                    <h3 class="timeline-title">Computer Science Tutor</h3>
+                    <p class="timeline-company">Self-Employed</p>
+                    <p class="timeline-description">
+                        Taught programming fundamentals (Python and C++) to junior students. Created 
+                        custom learning materials and practice problems. Helped 15+ students improve 
+                        their coding skills and exam scores.
+                    </p>
+                    <div class="project-tags" style="margin-top: 16px;">
+                        <span class="tag">Teaching</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">C++</span>
+                    </div>
+                </div>
+                
+                <div class="timeline-item card">
+                    <div class="timeline-date">Jun 2023 - Aug 2023</div>
+                    <h3 class="timeline-title">Coding Club Lead</h3>
+                    <p class="timeline-company">Your School Name</p>
+                    <p class="timeline-description">
+                        Led weekly coding workshops and competitive programming sessions. Organized 
+                        inter-school coding competitions with 100+ participants. Mentored team members 
+                        for hackathons and olympiads.
+                    </p>
+                    <div class="project-tags" style="margin-top: 16px;">
+                        <span class="tag">Leadership</span>
+                        <span class="tag">Mentoring</span>
+                        <span class="tag">Event Management</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Achievements</p>
+                <h2>Recognition & Awards</h2>
+            </div>
+            <div class="grid grid-2">
+                <div class="card achievement-card">
+                    <div class="achievement-icon">🏆</div>
+                    <h3>National Coding Olympiad</h3>
+                    <p class="achievement-position">Gold Medal - 2024</p>
+                    <p>Ranked in top 50 nationwide among 10,000+ participants in the annual National Coding Olympiad, solving complex algorithmic problems.</p>
+                </div>
+                
+                <div class="card achievement-card">
+                    <div class="achievement-icon">🥇</div>
+                    <h3>State Science Exhibition</h3>
+                    <p class="achievement-position">1st Prize - 2023</p>
+                    <p>Won first place for developing an AI-powered educational assistant that helps students with personalized learning recommendations.</p>
+                </div>
+                
+                <div class="card achievement-card">
+                    <div class="achievement-icon">💻</div>
+                    <h3>School Hackathon Winner</h3>
+                    <p class="achievement-position">Champion - 2024</p>
+                    <p>Led a team of 4 to develop a school management system in 24 hours, beating 20+ competing teams with innovative features.</p>
+                </div>
+                
+                <div class="card achievement-card">
+                    <div class="achievement-icon">📜</div>
+                    <h3>Python Certification</h3>
+                    <p class="achievement-position">Advanced Level - 2023</p>
+                    <p>Completed advanced Python programming certification from recognized online platform with 98% score.</p>
+                </div>
+                
+                <div class="card achievement-card">
+                    <div class="achievement-icon">⭐</div>
+                    <h3>Academic Excellence</h3>
+                    <p class="achievement-position">95.2% - Class 11</p>
+                    <p>Achieved school topper position in Computer Science with 100/100 marks and overall percentage of 95.2%.</p>
+                </div>
+                
+                <div class="card achievement-card">
+                    <div class="achievement-icon">🎯</div>
+                    <h3>Open Source Contributor</h3>
+                    <p class="achievement-position">50+ Contributions</p>
+                    <p>Active contributor to open-source projects on GitHub with 50+ merged pull requests across various repositories.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="section-visible">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Certifications</p>
+                <h2>Continuous Learning</h2>
+            </div>
+            <div class="grid grid-3">
+                <div class="card certification-card">
+                    <div class="cert-icon">📜</div>
+                    <h3>Python for Data Science</h3>
+                    <p class="cert-issuer">Coursera - IBM</p>
+                    <p class="cert-date">Completed: Jan 2024</p>
+                    <p class="cert-desc">Comprehensive course covering Python fundamentals, data analysis, and visualization.</p>
+                </div>
+                
+                <div class="card certification-card">
+                    <div class="cert-icon">🌐</div>
+                    <h3>Full Stack Web Development</h3>
+                    <p class="cert-issuer">Udemy</p>
+                    <p class="cert-date">Completed: Oct 2023</p>
+                    <p class="cert-desc">60-hour bootcamp covering HTML, CSS, JavaScript, React, Node.js, and MongoDB.</p>
+                </div>
+                
+                <div class="card certification-card">
+                    <div class="cert-icon">🤖</div>
+                    <h3>AI & Machine Learning</h3>
+                    <p class="cert-issuer">Google - Grow with Google</p>
+                    <p class="cert-date">Completed: Dec 2023</p>
+                    <p class="cert-desc">Introduction to machine learning concepts and practical AI applications.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section-visible">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Testimonials</p>
+                <h2>What People Say</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="card testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">
+                        Exceptional student with a rare combination of technical skill and creative thinking. 
+                        Their projects consistently exceed expectations and demonstrate real-world problem-solving abilities.
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👨‍🏫</div>
+                        <div class="author-info">
+                            <h4>Mr. Sharma</h4>
+                            <p>Computer Science Teacher</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">
+                        Worked with them on a school project. Amazing collaborator who brings ideas to life and 
+                        always finds innovative solutions. True team player and natural leader.
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👩‍💼</div>
+                        <div class="author-info">
+                            <h4>Priya Singh</h4>
+                            <p>Project Team Lead</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">
+                        Hired them for freelance work. Professional beyond their years, delivered quality work on time, 
+                        and communicated effectively throughout. Will definitely work with again.
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">💼</div>
+                        <div class="author-info">
+                            <h4>Rahul Verma</h4>
+                            <p>Startup Founder</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Gallery Section -->
+    <section id="portfolio">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Portfolio</p>
+                <h2>Visual Work</h2>
+                <p style="max-width: 500px; margin-top: 16px;">Photography, edits, and visual content that tells a story.</p>
+            </div>
+            
+            <!-- Filter Tabs -->
+            <div class="portfolio-filters">
+                <button class="filter-btn active" data-filter="all">All Work</button>
+                <button class="filter-btn" data-filter="car">Car Shoots</button>
+                <button class="filter-btn" data-filter="edit">Edits</button>
+                <button class="filter-btn" data-filter="instagram">Instagram</button>
+            </div>
+            
+            <!-- Portfolio Grid -->
+            <div class="portfolio-masonry">
+                <!-- Car Shoots -->
+                <div class="portfolio-piece tall" data-category="car">
+                    <div class="portfolio-img" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);">
+                        <span class="img-placeholder">📷</span>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">Car Shoot</span>
+                        <h3>Night Session</h3>
+                        <p>Long exposure car photography</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-piece" data-category="car">
+                    <div class="portfolio-img" style="background: linear-gradient(135deg, #0f0f0f 0%, #232526 100%);">
+                        <span class="img-placeholder">📷</span>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">Car Shoot</span>
+                        <h3>Matte Black Series</h3>
+                        <p>Moody automotive portrait</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-piece" data-category="car">
+                    <div class="portfolio-img" style="background: linear-gradient(135deg, #2c3e50 0%, #4ca1af 100%);">
+                        <span class="img-placeholder">📷</span>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">Car Shoot</span>
+                        <h3>Golden Hour</h3>
+                        <p>Sunset lighting session</p>
+                    </div>
+                </div>
+                
+                <!-- Edits -->
+                <div class="portfolio-piece wide" data-category="edit">
+                    <div class="portfolio-img" style="background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);">
+                        <span class="img-placeholder">🎨</span>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">Edit</span>
+                        <h3>Cinematic Color Grade</h3>
+                        <p>Teal & orange film look</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-piece" data-category="edit">
+                    <div class="portfolio-img" style="background: linear-gradient(135deg, #8e2de2 0%, #4a00e0 100%);">
+                        <span class="img-placeholder">🎨</span>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">Edit</span>
+                        <h3>Neon Nights</h3>
+                        <p>Cyberpunk-inspired edit</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-piece tall" data-category="edit">
+                    <div class="portfolio-img" style="background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);">
+                        <span class="img-placeholder">🎨</span>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">Edit</span>
+                        <h3>Moody Portraits</h3>
+                        <p>Dark aesthetic processing</p>
+                    </div>
+                </div>
+                
+                <!-- Instagram -->
+                <div class="portfolio-piece" data-category="instagram">
+                    <div class="portfolio-img" style="background: linear-gradient(135deg, #f5af19 0%, #f12711 100%);">
+                        <span class="img-placeholder">📱</span>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">Instagram</span>
+                        <h3>Feed Aesthetic</h3>
+                        <p>Cohesive grid layout</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-piece" data-category="instagram">
+                    <div class="portfolio-img" style="background: linear-gradient(135deg, #c31432 0%, #240b36 100%);">
+                        <span class="img-placeholder">📱</span>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">Instagram</span>
+                        <h3>Reel Thumbnail</h3>
+                        <p>Viral content design</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-piece wide" data-category="instagram">
+                    <div class="portfolio-img" style="background: linear-gradient(135deg, #141e30 0%, #243b55 100%);">
+                        <span class="img-placeholder">📱</span>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">Instagram</span>
+                        <h3>Story Highlights</h3>
+                        <p>Brand-consistent covers</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-piece" data-category="car">
+                    <div class="portfolio-img" style="background: linear-gradient(135deg, #1c1c1c 0%, #363636 100%);">
+                        <span class="img-placeholder">📷</span>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">Car Shoot</span>
+                        <h3>Rolling Shot</h3>
+                        <p>Motion blur technique</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-piece" data-category="edit">
+                    <div class="portfolio-img" style="background: linear-gradient(135deg, #373b44 0%, #4286f4 100%);">
+                        <span class="img-placeholder">🎨</span>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">Edit</span>
+                        <h3>Clean Minimalist</h3>
+                        <p>High-key processing</p>
+                    </div>
+                </div>
+                
+                <div class="portfolio-piece" data-category="instagram">
+                    <div class="portfolio-img" style="background: linear-gradient(135deg, #834d9b 0%, #d04ed6 100%);">
+                        <span class="img-placeholder">📱</span>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">Instagram</span>
+                        <h3>Carousel Post</h3>
+                        <p>Swipe-through content</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Instagram CTA -->
+            <div class="portfolio-cta">
+                <p>See more on Instagram</p>
+                <a href="#" class="btn btn-secondary" target="_blank">@yourhandle →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Blog</p>
+                <h2>Thoughts & Learnings</h2>
+            </div>
+            <div class="grid grid-3">
+                <div class="card blog-card">
+                    <div class="blog-meta">
+                        <span class="blog-date">Dec 15, 2024</span>
+                        <span class="blog-category">Tutorial</span>
+                    </div>
+                    <h3 class="blog-title">Getting Started with React Hooks</h3>
+                    <p class="blog-excerpt">
+                        A beginner-friendly guide to understanding and implementing React Hooks 
+                        in your projects with practical examples.
+                    </p>
+                    <a href="#" class="blog-link">Read More →</a>
+                </div>
+                
+                <div class="card blog-card">
+                    <div class="blog-meta">
+                        <span class="blog-date">Dec 8, 2024</span>
+                        <span class="blog-category">Experience</span>
+                    </div>
+                    <h3 class="blog-title">My Journey to Learning DSA</h3>
+                    <p class="blog-excerpt">
+                        How I approached learning Data Structures and Algorithms as a high 
+                        school student and resources that helped me.
+                    </p>
+                    <a href="#" class="blog-link">Read More →</a>
+                </div>
+                
+                <div class="card blog-card">
+                    <div class="blog-meta">
+                        <span class="blog-date">Nov 30, 2024</span>
+                        <span class="blog-category">Tips</span>
+                    </div>
+                    <h3 class="blog-title">5 Tips for Better Code</h3>
+                    <p class="blog-excerpt">
+                        Simple practices that helped me write cleaner, more maintainable code 
+                        and improved my development workflow.
+                    </p>
+                    <a href="#" class="blog-link">Read More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Projects</p>
+                <h2>Real Work, Real Results</h2>
+                <p style="max-width: 600px; margin-top: 16px;">Not school assignments. These are systems I built to solve real problems — some making money, others saving hours.</p>
+            </div>
+            
+            <!-- Project 1: AI YouTube Automation -->
+            <div class="project-featured">
+                <div class="project-media">
+                    <div class="project-media-placeholder">
+                        <span>🤖</span>
+                        <p>Video / Screenshot</p>
+                    </div>
+                </div>
+                <div class="project-details">
+                    <div class="project-label">Flagship Project</div>
+                    <h3>AI YouTube Automation System</h3>
+                    <div class="project-problem">
+                        <strong>Problem:</strong> Creating YouTube content manually is time-consuming — scripting, editing, uploading takes 10+ hours per video.
+                    </div>
+                    <div class="project-solution">
+                        <strong>Solution:</strong> Built an end-to-end pipeline that uses AI to generate scripts, auto-edit footage, create thumbnails, and schedule uploads — fully automated.
+                    </div>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">OpenAI API</span>
+                        <span class="tag">FFmpeg</span>
+                        <span class="tag">YouTube API</span>
+                        <span class="tag">Automation</span>
+                    </div>
+                    <div class="project-results">
+                        <div class="result-item">
+                            <span class="result-number">50+</span>
+                            <span class="result-label">Videos Generated</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-number">40hrs</span>
+                            <span class="result-label">Saved Weekly</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-number">100%</span>
+                            <span class="result-label">Hands-off</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2: Tiny Bites -->
+            <div class="project-featured reverse">
+                <div class="project-media">
+                    <div class="project-media-placeholder" style="background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);">
+                        <span>🍽️</span>
+                        <p>Channel Screenshot</p>
+                    </div>
+                </div>
+                <div class="project-details">
+                    <div class="project-label">Content Brand</div>
+                    <h3>Tiny Bites — YouTube Channel</h3>
+                    <div class="project-problem">
+                        <strong>Problem:</strong> Food content is oversaturated. Most channels look the same and struggle to grow.
+                    </div>
+                    <div class="project-solution">
+                        <strong>Solution:</strong> Created a niche food content brand with consistent branding, unique editing style, and algorithm-optimized posting schedule.
+                    </div>
+                    <div class="project-tags">
+                        <span class="tag">Content Strategy</span>
+                        <span class="tag">Video Editing</span>
+                        <span class="tag">Branding</span>
+                        <span class="tag">YouTube SEO</span>
+                    </div>
+                    <div class="project-results">
+                        <div class="result-item">
+                            <span class="result-number">X K</span>
+                            <span class="result-label">Subscribers</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-number">X K</span>
+                            <span class="result-label">Total Views</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-number">X %</span>
+                            <span class="result-label">Avg CTR</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3: RevelloHQ -->
+            <div class="project-featured">
+                <div class="project-media">
+                    <div class="project-media-placeholder" style="background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);">
+                        <span>🚀</span>
+                        <p>Brand Assets</p>
+                    </div>
+                </div>
+                <div class="project-details">
+                    <div class="project-label">Brand & Business</div>
+                    <h3>RevelloHQ</h3>
+                    <div class="project-problem">
+                        <strong>Problem:</strong> [Describe the gap in the market or problem you're solving with RevelloHQ]
+                    </div>
+                    <div class="project-solution">
+                        <strong>Solution:</strong> [Describe what RevelloHQ is and how it addresses the problem — agency? SaaS? Service?]
+                    </div>
+                    <div class="project-tags">
+                        <span class="tag">Branding</span>
+                        <span class="tag">Lead Generation</span>
+                        <span class="tag">Web Development</span>
+                        <span class="tag">Business</span>
+                    </div>
+                    <div class="project-results">
+                        <div class="result-item">
+                            <span class="result-number">X</span>
+                            <span class="result-label">Clients</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-number">₹X</span>
+                            <span class="result-label">Revenue</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-number">X</span>
+                            <span class="result-label">Projects Done</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4: Instagram Photography -->
+            <div class="project-featured reverse">
+                <div class="project-media">
+                    <div class="project-media-placeholder" style="background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);">
+                        <span>📸</span>
+                        <p>Photo Grid</p>
+                    </div>
+                </div>
+                <div class="project-details">
+                    <div class="project-label">Creative Portfolio</div>
+                    <h3>Instagram Photography</h3>
+                    <div class="project-problem">
+                        <strong>Problem:</strong> Wanted to build an audience and showcase creative work, but standing out on Instagram is tough.
+                    </div>
+                    <div class="project-solution">
+                        <strong>Solution:</strong> Developed a consistent visual aesthetic, mastered mobile + DSLR photography, and built an engaged following through authentic content.
+                    </div>
+                    <div class="project-tags">
+                        <span class="tag">Photography</span>
+                        <span class="tag">Lightroom</span>
+                        <span class="tag">Visual Branding</span>
+                        <span class="tag">Community</span>
+                    </div>
+                    <div class="project-results">
+                        <div class="result-item">
+                            <span class="result-number">X K</span>
+                            <span class="result-label">Followers</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-number">X %</span>
+                            <span class="result-label">Engagement</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-number">X</span>
+                            <span class="result-label">Brand Collabs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 5: Python Automation Scripts -->
+            <div class="project-featured">
+                <div class="project-media">
+                    <div class="project-media-placeholder" style="background: linear-gradient(135deg, #10b981 0%, #34d399 100%);">
+                        <span>⚡</span>
+                        <p>Code Preview</p>
+                    </div>
+                </div>
+                <div class="project-details">
+                    <div class="project-label">Developer Tools</div>
+                    <h3>Python Automation Scripts</h3>
+                    <div class="project-problem">
+                        <strong>Problem:</strong> Repetitive tasks waste time — file organization, data scraping, report generation, notifications.
+                    </div>
+                    <div class="project-solution">
+                        <strong>Solution:</strong> Built a collection of Python scripts that automate daily workflows — from auto-organizing downloads to scraping data and sending scheduled reports.
+                    </div>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Selenium</span>
+                        <span class="tag">APIs</span>
+                        <span class="tag">Cron Jobs</span>
+                        <span class="tag">Linux</span>
+                    </div>
+                    <div class="project-results">
+                        <div class="result-item">
+                            <span class="result-number">15+</span>
+                            <span class="result-label">Scripts Built</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-number">10hrs</span>
+                            <span class="result-label">Saved Weekly</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-number">Open</span>
+                            <span class="result-label">Source</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">Contact</p>
+                <h2>Let's Connect</h2>
+            </div>
+            <div class="contact-layout">
+                <div class="contact-form-container">
+                    <p style="margin-bottom: 24px; color: var(--color-text-secondary);">
+                        Have a project in mind or want to discuss opportunities? Drop me a message!
+                    </p>
+                    <form id="contactForm" class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" required class="form-input" placeholder="Your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required class="form-input" placeholder="your.email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" required class="form-input" placeholder="What's this about?">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" required class="form-textarea" rows="5" placeholder="Your message..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                        <p id="formStatus" class="form-status"></p>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <h3 style="margin-bottom: 16px;">Direct Contact</h3>
+                    <div class="contact-method">
+                        <span class="contact-icon">📧</span>
+                        <div>
+                            <p style="font-size: 14px; font-weight: 600; color: var(--color-text-primary);">Email</p>
+                            <a href="mailto:your.email@example.com" style="color: var(--color-accent); text-decoration: none;">your.email@example.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-method">
+                        <span class="contact-icon">💼</span>
+                        <div>
+                            <p style="font-size: 14px; font-weight: 600; color: var(--color-text-primary);">LinkedIn</p>
+                            <a href="#" style="color: var(--color-accent); text-decoration: none;">linkedin.com/in/yourprofile</a>
+                        </div>
+                    </div>
+                    <div class="contact-method">
+                        <span class="contact-icon">💻</span>
+                        <div>
+                            <p style="font-size: 14px; font-weight: 600; color: var(--color-text-primary);">GitHub</p>
+                            <a href="#" style="color: var(--color-accent); text-decoration: none;">github.com/yourusername</a>
+                        </div>
+                    </div>
+                    <div class="contact-method">
+                        <span class="contact-icon">📱</span>
+                        <div>
+                            <p style="font-size: 14px; font-weight: 600; color: var(--color-text-primary);">Response Time</p>
+                            <p style="color: var(--color-text-secondary); font-size: 14px;">Usually within 24 hours</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2024 Your Name. Designed and built with attention to detail.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll Progress Indicator -->
+    <div id="scrollProgress" class="scroll-progress"></div>
+
+    <!-- Custom Cursor -->
+    <div id="customCursor" class="custom-cursor"></div>
+    <div id="customCursorDot" class="custom-cursor-dot"></div>
+
+    <!-- Admin Panel -->
+    <div id="adminOverlay" class="admin-overlay">
+        <div class="admin-login" id="adminLogin">
+            <div class="admin-login-header">
+                <span class="admin-lock">🔐</span>
+                <h3>Admin Access</h3>
+                <p>Enter your password to continue</p>
+            </div>
+            <input type="password" id="adminPassword" placeholder="Password" class="admin-input">
+            <button onclick="attemptLogin()" class="admin-btn-primary">Unlock</button>
+            <p class="admin-hint">First time? Default: <code>admin123</code></p>
+            <p class="admin-error" id="loginError"></p>
+        </div>
+    </div>
+
+    <!-- Admin Panel Dashboard -->
+    <div id="adminPanel" class="admin-panel">
+        <div class="admin-header">
+            <div class="admin-header-left">
+                <span class="admin-logo">⚙️</span>
+                <h2>Master Settings</h2>
+            </div>
+            <div class="admin-header-right">
+                <button onclick="exportData()" class="admin-btn-secondary">Export Data</button>
+                <button onclick="changePassword()" class="admin-btn-secondary">Change Password</button>
+                <button onclick="closeAdmin()" class="admin-btn-close">✕</button>
+            </div>
+        </div>
+        
+        <div class="admin-body">
+            <div class="admin-sidebar">
+                <button class="admin-nav-btn active" data-section="general">🏠 General</button>
+                <button class="admin-nav-btn" data-section="hero">✨ Hero</button>
+                <button class="admin-nav-btn" data-section="about">👤 About</button>
+                <button class="admin-nav-btn" data-section="skills">🛠️ Skills</button>
+                <button class="admin-nav-btn" data-section="experience">💼 Experience</button>
+                <button class="admin-nav-btn" data-section="projects">🚀 Projects</button>
+                <button class="admin-nav-btn" data-section="achievements">🏆 Achievements</button>
+                <button class="admin-nav-btn" data-section="certifications">📜 Certifications</button>
+                <button class="admin-nav-btn" data-section="testimonials">💬 Testimonials</button>
+                <button class="admin-nav-btn" data-section="portfolio">📸 Portfolio</button>
+                <button class="admin-nav-btn" data-section="blog">📝 Blog</button>
+                <button class="admin-nav-btn" data-section="contact">📧 Contact</button>
+                <button class="admin-nav-btn" data-section="visibility">👁️ Visibility</button>
+                <button class="admin-nav-btn" data-section="theme">🎨 Theme</button>
+            </div>
+            
+            <div class="admin-content">
+                <!-- General Section -->
+                <div class="admin-section active" id="section-general">
+                    <h3>General Settings</h3>
+                    <p class="admin-section-desc">Basic site configuration</p>
+                    
+                    <div class="admin-field">
+                        <label>Site Title</label>
+                        <input type="text" id="field-siteTitle" class="admin-input" placeholder="Your Name - Portfolio">
+                    </div>
+                    <div class="admin-field">
+                        <label>Logo Text</label>
+                        <input type="text" id="field-logoText" class="admin-input" placeholder="Your Name">
+                    </div>
+                    <div class="admin-field">
+                        <label>Footer Text</label>
+                        <input type="text" id="field-footerText" class="admin-input" placeholder="© 2024 Your Name...">
+                    </div>
+                </div>
+                
+                <!-- Hero Section -->
+                <div class="admin-section" id="section-hero">
+                    <h3>Hero Section</h3>
+                    <p class="admin-section-desc">The first thing visitors see</p>
+                    
+                    <div class="admin-field">
+                        <label>Eyebrow Text</label>
+                        <input type="text" id="field-heroEyebrow" class="admin-input" placeholder="Class 12 Student">
+                    </div>
+                    <div class="admin-field">
+                        <label>Main Headline</label>
+                        <textarea id="field-heroHeadline" class="admin-textarea" placeholder="Building digital experiences..."></textarea>
+                    </div>
+                    <div class="admin-field">
+                        <label>Description</label>
+                        <textarea id="field-heroDescription" class="admin-textarea" placeholder="A dedicated student..."></textarea>
+                    </div>
+                    <div class="admin-field">
+                        <label>Primary Button Text</label>
+                        <input type="text" id="field-heroBtnPrimary" class="admin-input" placeholder="View Projects">
+                    </div>
+                    <div class="admin-field">
+                        <label>Secondary Button Text</label>
+                        <input type="text" id="field-heroBtnSecondary" class="admin-input" placeholder="Get in Touch">
+                    </div>
+                </div>
+                
+                <!-- About Section -->
+                <div class="admin-section" id="section-about">
+                    <h3>About Section</h3>
+                    <p class="admin-section-desc">Tell your story</p>
+                    
+                    <div class="admin-field">
+                        <label>Section Title</label>
+                        <input type="text" id="field-aboutTitle" class="admin-input" placeholder="Who I Am">
+                    </div>
+                    <div class="admin-field">
+                        <label>Background Card Title</label>
+                        <input type="text" id="field-aboutBgTitle" class="admin-input" placeholder="Background">
+                    </div>
+                    <div class="admin-field">
+                        <label>Background Description</label>
+                        <textarea id="field-aboutBgDesc" class="admin-textarea" rows="4"></textarea>
+                    </div>
+                    <div class="admin-field">
+                        <label>Goals Card Title</label>
+                        <input type="text" id="field-aboutGoalsTitle" class="admin-input" placeholder="Goals">
+                    </div>
+                    <div class="admin-field">
+                        <label>Goals Description</label>
+                        <textarea id="field-aboutGoalsDesc" class="admin-textarea" rows="4"></textarea>
+                    </div>
+                </div>
+                
+                <!-- Skills Section -->
+                <div class="admin-section" id="section-skills">
+                    <h3>Skills Section</h3>
+                    <p class="admin-section-desc">Showcase your abilities with progress bars. Format: <code>Skill:90</code> (name:percentage)</p>
+                    
+                    <div class="admin-field">
+                        <label>Section Title</label>
+                        <input type="text" id="field-skillsTitle" class="admin-input" placeholder="What I Bring to the Table">
+                    </div>
+                    <div class="admin-card">
+                        <h4>⚙️ Technical Skills</h4>
+                        <div class="admin-field">
+                            <label>Description</label>
+                            <input type="text" id="field-skillsTechDesc" class="admin-input">
+                        </div>
+                        <div class="admin-field">
+                            <label>Skills (format: Skill:90, Skill2:85)</label>
+                            <textarea id="field-skillsTechList" class="admin-textarea" placeholder="Python:90, Web Development:85, AI Tools:80..."></textarea>
+                        </div>
+                    </div>
+                    <div class="admin-card">
+                        <h4>🎨 Creative Skills</h4>
+                        <div class="admin-field">
+                            <label>Description</label>
+                            <input type="text" id="field-skillsCreativeDesc" class="admin-input">
+                        </div>
+                        <div class="admin-field">
+                            <label>Skills (format: Skill:90, Skill2:85)</label>
+                            <textarea id="field-skillsCreativeList" class="admin-textarea" placeholder="Photography:90, Video Editing:85..."></textarea>
+                        </div>
+                    </div>
+                    <div class="admin-card">
+                        <h4>📈 Business Skills</h4>
+                        <div class="admin-field">
+                            <label>Description</label>
+                            <input type="text" id="field-skillsBusinessDesc" class="admin-input">
+                        </div>
+                        <div class="admin-field">
+                            <label>Skills (format: Skill:90, Skill2:85)</label>
+                            <textarea id="field-skillsBusinessList" class="admin-textarea" placeholder="Lead Generation:80, Social Media Growth:85..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Experience Section -->
+                <div class="admin-section" id="section-experience">
+                    <h3>Experience Section</h3>
+                    <p class="admin-section-desc">Your work history</p>
+                    
+                    <div class="admin-field">
+                        <label>Section Title</label>
+                        <input type="text" id="field-experienceTitle" class="admin-input" placeholder="Work & Learning">
+                    </div>
+                    <div class="admin-field">
+                        <label>Show Section</label>
+                        <input type="checkbox" id="field-experienceVisible" checked>
+                    </div>
+                    
+                    <div id="experienceItems"></div>
+                    <button onclick="addExperienceItem()" class="admin-btn-add">+ Add Experience</button>
+                </div>
+                
+                <!-- Projects Section -->
+                <div class="admin-section" id="section-projects">
+                    <h3>Projects Section</h3>
+                    <p class="admin-section-desc">Your real work and results</p>
+                    
+                    <div class="admin-field">
+                        <label>Section Title</label>
+                        <input type="text" id="field-projectsTitle" class="admin-input" placeholder="Real Work, Real Results">
+                    </div>
+                    <div class="admin-field">
+                        <label>Section Description</label>
+                        <textarea id="field-projectsDesc" class="admin-textarea"></textarea>
+                    </div>
+                    <div class="admin-field">
+                        <label>Show Section</label>
+                        <input type="checkbox" id="field-projectsVisible" checked>
+                    </div>
+                    
+                    <div id="projectItems"></div>
+                    <button onclick="addProjectItem()" class="admin-btn-add">+ Add Project</button>
+                </div>
+                
+                <!-- Achievements Section -->
+                <div class="admin-section" id="section-achievements">
+                    <h3>Achievements Section</h3>
+                    <p class="admin-section-desc">Your awards and recognition</p>
+                    
+                    <div class="admin-field">
+                        <label>Section Title</label>
+                        <input type="text" id="field-achievementsTitle" class="admin-input" placeholder="Recognition & Awards">
+                    </div>
+                    
+                    <div id="achievementItems"></div>
+                    <button onclick="addAchievementItem()" class="admin-btn-add">+ Add Achievement</button>
+                </div>
+                
+                <!-- Portfolio Section -->
+                <div class="admin-section" id="section-portfolio">
+                    <h3>Portfolio Section</h3>
+                    <p class="admin-section-desc">Your visual work</p>
+                    
+                    <div class="admin-field">
+                        <label>Section Title</label>
+                        <input type="text" id="field-portfolioTitle" class="admin-input" placeholder="Visual Work">
+                    </div>
+                    <div class="admin-field">
+                        <label>Instagram Handle</label>
+                        <input type="text" id="field-portfolioInstagram" class="admin-input" placeholder="@yourhandle">
+                    </div>
+                    
+                    <div id="portfolioItems"></div>
+                    <button onclick="addPortfolioItem()" class="admin-btn-add">+ Add Portfolio Item</button>
+                </div>
+                
+                <!-- Blog Section -->
+                <div class="admin-section" id="section-blog">
+                    <h3>Blog Section</h3>
+                    <p class="admin-section-desc">Your articles and thoughts</p>
+                    
+                    <div class="admin-field">
+                        <label>Section Title</label>
+                        <input type="text" id="field-blogTitle" class="admin-input" placeholder="Thoughts & Learnings">
+                    </div>
+                    
+                    <div id="blogItems"></div>
+                    <button onclick="addBlogItem()" class="admin-btn-add">+ Add Blog Post</button>
+                </div>
+                
+                <!-- Certifications Section -->
+                <div class="admin-section" id="section-certifications">
+                    <h3>Certifications Section</h3>
+                    <p class="admin-section-desc">Your courses and certificates</p>
+                    
+                    <div class="admin-field">
+                        <label>Section Title</label>
+                        <input type="text" id="field-certificationsTitle" class="admin-input" placeholder="Continuous Learning">
+                    </div>
+                    
+                    <div id="certificationItems"></div>
+                    <button onclick="addCertificationItem()" class="admin-btn-add">+ Add Certification</button>
+                </div>
+                
+                <!-- Testimonials Section -->
+                <div class="admin-section" id="section-testimonials">
+                    <h3>Testimonials Section</h3>
+                    <p class="admin-section-desc">What people say about you</p>
+                    
+                    <div class="admin-field">
+                        <label>Section Title</label>
+                        <input type="text" id="field-testimonialsTitle" class="admin-input" placeholder="What People Say">
+                    </div>
+                    
+                    <div id="testimonialItems"></div>
+                    <button onclick="addTestimonialItem()" class="admin-btn-add">+ Add Testimonial</button>
+                </div>
+                
+                <!-- Visibility Section -->
+                <div class="admin-section" id="section-visibility">
+                    <h3>Section Visibility</h3>
+                    <p class="admin-section-desc">Show or hide sections on your site</p>
+                    
+                    <div class="admin-card">
+                        <h4>Toggle Sections</h4>
+                        <div class="admin-field">
+                            <label style="display: flex; align-items: center; gap: 12px;">
+                                <input type="checkbox" id="visibility-about" checked>
+                                <span>About Section</span>
+                            </label>
+                        </div>
+                        <div class="admin-field">
+                            <label style="display: flex; align-items: center; gap: 12px;">
+                                <input type="checkbox" id="visibility-skills" checked>
+                                <span>Skills Section</span>
+                            </label>
+                        </div>
+                        <div class="admin-field">
+                            <label style="display: flex; align-items: center; gap: 12px;">
+                                <input type="checkbox" id="visibility-experience" checked>
+                                <span>Experience Section</span>
+                            </label>
+                        </div>
+                        <div class="admin-field">
+                            <label style="display: flex; align-items: center; gap: 12px;">
+                                <input type="checkbox" id="visibility-projects" checked>
+                                <span>Projects Section</span>
+                            </label>
+                        </div>
+                        <div class="admin-field">
+                            <label style="display: flex; align-items: center; gap: 12px;">
+                                <input type="checkbox" id="visibility-achievements" checked>
+                                <span>Achievements Section</span>
+                            </label>
+                        </div>
+                        <div class="admin-field">
+                            <label style="display: flex; align-items: center; gap: 12px;">
+                                <input type="checkbox" id="visibility-certifications" checked>
+                                <span>Certifications Section</span>
+                            </label>
+                        </div>
+                        <div class="admin-field">
+                            <label style="display: flex; align-items: center; gap: 12px;">
+                                <input type="checkbox" id="visibility-testimonials" checked>
+                                <span>Testimonials Section</span>
+                            </label>
+                        </div>
+                        <div class="admin-field">
+                            <label style="display: flex; align-items: center; gap: 12px;">
+                                <input type="checkbox" id="visibility-portfolio" checked>
+                                <span>Portfolio Section</span>
+                            </label>
+                        </div>
+                        <div class="admin-field">
+                            <label style="display: flex; align-items: center; gap: 12px;">
+                                <input type="checkbox" id="visibility-blog" checked>
+                                <span>Blog Section</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Section -->
+                <div class="admin-section" id="section-contact">
+                    <h3>Contact Section</h3>
+                    <p class="admin-section-desc">How people can reach you</p>
+                    
+                    <div class="admin-field">
+                        <label>Section Title</label>
+                        <input type="text" id="field-contactTitle" class="admin-input" placeholder="Let's Connect">
+                    </div>
+                    <div class="admin-field">
+                        <label>Description</label>
+                        <textarea id="field-contactDesc" class="admin-textarea"></textarea>
+                    </div>
+                    <div class="admin-field">
+                        <label>Email</label>
+                        <input type="email" id="field-contactEmail" class="admin-input" placeholder="your.email@example.com">
+                    </div>
+                    <div class="admin-field">
+                        <label>LinkedIn URL</label>
+                        <input type="url" id="field-contactLinkedIn" class="admin-input" placeholder="https://linkedin.com/in/...">
+                    </div>
+                    <div class="admin-field">
+                        <label>GitHub URL</label>
+                        <input type="url" id="field-contactGitHub" class="admin-input" placeholder="https://github.com/...">
+                    </div>
+                </div>
+                
+                <!-- Theme Section -->
+                <div class="admin-section" id="section-theme">
+                    <h3>Theme Settings</h3>
+                    <p class="admin-section-desc">Customize colors and appearance</p>
+                    
+                    <div class="admin-field">
+                        <label>Accent Color</label>
+                        <div class="color-picker-wrap">
+                            <input type="color" id="field-accentColor" value="#3B82F6">
+                            <span id="accentColorValue">#3B82F6</span>
+                        </div>
+                    </div>
+                    <div class="admin-field">
+                        <label>Background Color</label>
+                        <div class="color-picker-wrap">
+                            <input type="color" id="field-bgColor" value="#0F0F0F">
+                            <span id="bgColorValue">#0F0F0F</span>
+                        </div>
+                    </div>
+                    <div class="admin-field">
+                        <label>Surface Color (Cards)</label>
+                        <div class="color-picker-wrap">
+                            <input type="color" id="field-surfaceColor" value="#1A1A1A">
+                            <span id="surfaceColorValue">#1A1A1A</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Save Button -->
+                <div class="admin-save-bar">
+                    <span class="save-status" id="saveStatus"></span>
+                    <button onclick="saveAllChanges()" class="admin-btn-primary">💾 Save All Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Trigger (Hidden) -->
+    <div class="admin-trigger" id="adminTrigger" onclick="openAdminLogin()">⚙️</div>
+
+    <style>
+        /* Admin Styles */
+        .admin-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(10px);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .admin-overlay.active {
+            display: flex;
+        }
+        
+        .admin-login {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        
+        .admin-login-header {
+            margin-bottom: 24px;
+        }
+        
+        .admin-lock {
+            font-size: 48px;
+            display: block;
+            margin-bottom: 16px;
+        }
+        
+        .admin-login h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .admin-login > p {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+        }
+        
+        .admin-input {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            color: var(--color-text-primary);
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .admin-input:focus {
+            outline: none;
+            border-color: var(--color-accent);
+        }
+        
+        .admin-textarea {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            color: var(--color-text-primary);
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 16px;
+            min-height: 100px;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+        
+        .admin-textarea:focus {
+            outline: none;
+            border-color: var(--color-accent);
+        }
+        
+        .admin-btn-primary {
+            width: 100%;
+            padding: 14px 24px;
+            background: var(--color-accent);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .admin-btn-primary:hover {
+            background: #2563EB;
+            transform: translateY(-1px);
+        }
+        
+        .admin-btn-secondary {
+            padding: 10px 20px;
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            color: var(--color-text-secondary);
+            font-size: 13px;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .admin-btn-secondary:hover {
+            border-color: var(--color-text-secondary);
+            color: var(--color-text-primary);
+        }
+        
+        .admin-btn-add {
+            width: 100%;
+            padding: 14px;
+            background: transparent;
+            border: 2px dashed var(--color-border);
+            border-radius: 8px;
+            color: var(--color-text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 16px;
+        }
+        
+        .admin-btn-add:hover {
+            border-color: var(--color-accent);
+            color: var(--color-accent);
+        }
+        
+        .admin-btn-remove {
+            padding: 8px 16px;
+            background: #dc2626;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 12px;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .admin-btn-remove:hover {
+            background: #b91c1c;
+        }
+        
+        .admin-hint {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+            margin-top: 16px;
+        }
+        
+        .admin-hint code {
+            background: var(--color-bg);
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: var(--color-accent);
+        }
+        
+        .admin-error {
+            color: #ef4444;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+        
+        /* Admin Panel */
+        .admin-panel {
+            position: fixed;
+            inset: 0;
+            background: var(--color-bg);
+            z-index: 9998;
+            display: none;
+            flex-direction: column;
+        }
+        
+        .admin-panel.active {
+            display: flex;
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            background: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+        }
+        
+        .admin-header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .admin-header-left h2 {
+            font-family: 'Inter', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .admin-logo {
+            font-size: 24px;
+        }
+        
+        .admin-header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .admin-btn-close {
+            width: 36px;
+            height: 36px;
+            background: transparent;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            color: var(--color-text-secondary);
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .admin-btn-close:hover {
+            background: #dc2626;
+            border-color: #dc2626;
+            color: white;
+        }
+        
+        .admin-body {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        
+        .admin-sidebar {
+            width: 220px;
+            background: var(--color-surface);
+            border-right: 1px solid var(--color-border);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            overflow-y: auto;
+        }
+        
+        .admin-nav-btn {
+            width: 100%;
+            padding: 12px 16px;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            color: var(--color-text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .admin-nav-btn:hover {
+            background: var(--color-bg);
+            color: var(--color-text-primary);
+        }
+        
+        .admin-nav-btn.active {
+            background: var(--color-accent);
+            color: white;
+        }
+        
+        .admin-content {
+            flex: 1;
+            padding: 32px;
+            overflow-y: auto;
+            padding-bottom: 100px;
+        }
+        
+        .admin-section {
+            display: none;
+            max-width: 700px;
+        }
+        
+        .admin-section.active {
+            display: block;
+        }
+        
+        .admin-section h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .admin-section-desc {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            margin-bottom: 32px;
+        }
+        
+        .admin-field {
+            margin-bottom: 20px;
+        }
+        
+        .admin-field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            margin-bottom: 8px;
+        }
+        
+        .admin-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+        
+        .admin-card h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .admin-save-bar {
+            position: fixed;
+            bottom: 0;
+            left: 220px;
+            right: 0;
+            padding: 16px 32px;
+            background: var(--color-surface);
+            border-top: 1px solid var(--color-border);
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .admin-save-bar .admin-btn-primary {
+            width: auto;
+        }
+        
+        .save-status {
+            font-size: 13px;
+            color: #10b981;
+        }
+        
+        .color-picker-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .color-picker-wrap input[type="color"] {
+            width: 50px;
+            height: 40px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: transparent;
+        }
+        
+        .color-picker-wrap span {
+            font-size: 14px;
+            font-family: monospace;
+            color: var(--color-text-secondary);
+        }
+        
+        /* Admin Trigger */
+        .admin-trigger {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 50px;
+            height: 50px;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            opacity: 0.3;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .admin-trigger:hover {
+            opacity: 1;
+            border-color: var(--color-accent);
+            transform: rotate(90deg);
+        }
+        
+        /* Responsive Admin */
+        @media (max-width: 768px) {
+            .admin-sidebar {
+                width: 60px;
+                padding: 8px;
+            }
+            
+            .admin-nav-btn {
+                padding: 12px;
+                text-align: center;
+                font-size: 16px;
+            }
+            
+            .admin-nav-btn span {
+                display: none;
+            }
+            
+            .admin-save-bar {
+                left: 60px;
+            }
+            
+            .admin-header-right .admin-btn-secondary {
+                display: none;
+            }
+        }
+    </style>
+
+    <script>
+        // ==================== ADMIN SYSTEM ====================
+        const STORAGE_KEY = 'portfolioData';
+        const PASSWORD_KEY = 'portfolioAdminPassword';
+        const DEFAULT_PASSWORD = 'admin123';
+        
+        // Initialize data structure
+        let siteData = {
+            general: {
+                siteTitle: 'Your Name - Portfolio',
+                logoText: 'Your Name',
+                footerText: '© 2024 Your Name. Designed and built with attention to detail.'
+            },
+            hero: {
+                eyebrow: 'Class 12 Student',
+                headline: 'Building digital experiences with purpose and precision',
+                description: 'A dedicated student passionate about computer science, web development, and creating meaningful solutions through technology. Currently preparing for university while building real-world projects.',
+                btnPrimary: 'View Projects',
+                btnSecondary: 'Get in Touch'
+            },
+            about: {
+                title: 'Who I Am',
+                bgTitle: 'Background',
+                bgDesc: "I'm currently in Class 12, pursuing my education with a strong focus on Computer Science and Mathematics. My journey in technology began with curiosity about how things work, which evolved into a passion for creating digital solutions.",
+                goalsTitle: 'Goals',
+                goalsDesc: "My immediate goal is to secure admission to a top-tier university for Computer Science. I'm also seeking internship opportunities to gain practical experience and contribute to meaningful projects while continuing to expand my skill set."
+            },
+            skills: {
+                title: 'What I Bring to the Table',
+                techDesc: 'Building systems that work while you sleep',
+                techList: 'Python:90, Web Development:85, AI Tools & APIs:80, Automation Scripts:95, Linux:75, Video Pipelines:70',
+                creativeDesc: 'Making things look good and feel right',
+                creativeList: 'Photography:90, Video Editing:85, Brand Identity:80, Content Creation:90, Visual Storytelling:85, Thumbnail Design:80',
+                businessDesc: 'Understanding what makes things grow',
+                businessList: 'Lead Generation:80, Social Media Growth:85, Market Research:75, Audience Building:80, Content Strategy:85, Analytics & Insights:70'
+            },
+            experience: [
+                {
+                    date: 'Jan 2024 - Present',
+                    title: 'Web Development Intern',
+                    company: 'Tech Startup Name',
+                    description: 'Building responsive web applications using React and Node.js. Collaborated with the design team to implement new features and optimize existing codebase for better performance.',
+                    tags: 'React, JavaScript, Git'
+                }
+            ],
+            projects: [
+                {
+                    label: 'Flagship Project',
+                    title: 'AI YouTube Automation System',
+                    problem: 'Creating YouTube content manually is time-consuming — scripting, editing, uploading takes 10+ hours per video.',
+                    solution: 'Built an end-to-end pipeline that uses AI to generate scripts, auto-edit footage, create thumbnails, and schedule uploads — fully automated.',
+                    tags: 'Python, OpenAI API, FFmpeg, YouTube API, Automation',
+                    results: [
+                        {label: 'Videos Generated', value: '50+'},
+                        {label: 'Saved Weekly', value: '40hrs'},
+                        {label: 'Hands-off', value: '100%'}
+                    ],
+                    image: ''
+                }
+            ],
+            achievements: [
+                {
+                    icon: '🏆',
+                    title: 'National Coding Olympiad',
+                    position: 'Gold Medal - 2024',
+                    description: 'Ranked in top 50 nationwide among 10,000+ participants in the annual National Coding Olympiad.'
+                }
+            ],
+            portfolio: [
+                {
+                    category: 'car',
+                    title: 'Night Session',
+                    description: 'Long exposure car photography',
+                    image: ''
+                }
+            ],
+            blog: [
+                {
+                    date: 'Dec 15, 2024',
+                    category: 'Tutorial',
+                    title: 'Getting Started with React Hooks',
+                    excerpt: 'A beginner-friendly guide to understanding and implementing React Hooks in your projects with practical examples.',
+                    link: '#'
+                }
+            ],
+            contact: {
+                title: "Let's Connect",
+                desc: "I'm always open to discussing new opportunities, collaborations, or just connecting with fellow enthusiasts. Feel free to reach out!",
+                email: 'your.email@example.com',
+                linkedin: '#',
+                github: '#',
+                formService: 'https://formspree.io/f/YOUR_FORM_ID'
+            },
+            certifications: [
+                {
+                    icon: '📜',
+                    title: 'Python for Data Science',
+                    issuer: 'Coursera - IBM',
+                    date: 'Completed: Jan 2024',
+                    description: 'Comprehensive course covering Python fundamentals, data analysis, and visualization.'
+                }
+            ],
+            testimonials: [
+                {
+                    quote: 'Exceptional student with a rare combination of technical skill and creative thinking. Their projects consistently exceed expectations.',
+                    authorName: 'Mr. Sharma',
+                    authorRole: 'Computer Science Teacher',
+                    authorAvatar: '👨‍🏫'
+                }
+            ],
+            theme: {
+                accent: '#3B82F6',
+                bg: '#0F0F0F',
+                surface: '#1A1A1A'
+            },
+            visibility: {
+                about: true,
+                skills: true,
+                experience: true,
+                projects: true,
+                achievements: true,
+                certifications: true,
+                testimonials: true,
+                portfolio: true,
+                blog: true
+            },
+            resumeURL: ''
+        };
+        
+        // Load saved data
+        function loadData() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                try {
+                    siteData = JSON.parse(saved);
+                    applyDataToSite();
+                } catch(e) {
+                    console.error('Failed to load saved data');
+                }
+            }
+        }
+        
+        // Save data
+        function saveData() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+        }
+        
+        // Apply data to site
+        function applyDataToSite() {
+            // General
+            document.title = siteData.general.siteTitle;
+            document.querySelector('.logo').textContent = siteData.general.logoText;
+            document.querySelector('footer p').textContent = siteData.general.footerText;
+            
+            // Hero
+            document.querySelector('.hero-eyebrow').textContent = siteData.hero.eyebrow;
+            document.querySelector('.hero h1').textContent = siteData.hero.headline;
+            document.querySelector('.hero-description').textContent = siteData.hero.description;
+            document.querySelector('.hero .btn-primary').textContent = siteData.hero.btnPrimary;
+            document.querySelector('.hero .btn-secondary').textContent = siteData.hero.btnSecondary;
+            
+            // About
+            document.querySelector('#about .section-header h2').textContent = siteData.about.title;
+            const aboutCards = document.querySelectorAll('#about .card');
+            if (aboutCards[0]) {
+                aboutCards[0].querySelector('h3').textContent = siteData.about.bgTitle;
+                aboutCards[0].querySelector('p').textContent = siteData.about.bgDesc;
+            }
+            if (aboutCards[1]) {
+                aboutCards[1].querySelector('h3').textContent = siteData.about.goalsTitle;
+                aboutCards[1].querySelector('p').textContent = siteData.about.goalsDesc;
+            }
+            
+            // Skills
+            document.querySelector('#skills .section-header h2').textContent = siteData.skills.title;
+            const skillCards = document.querySelectorAll('#skills .skill-category-new');
+            if (skillCards[0]) {
+                skillCards[0].querySelector('.skill-category-desc').textContent = siteData.skills.techDesc;
+                updateSkillList(skillCards[0].querySelector('.skill-list-new'), siteData.skills.techList);
+            }
+            if (skillCards[1]) {
+                skillCards[1].querySelector('.skill-category-desc').textContent = siteData.skills.creativeDesc;
+                updateSkillList(skillCards[1].querySelector('.skill-list-new'), siteData.skills.creativeList);
+            }
+            if (skillCards[2]) {
+                skillCards[2].querySelector('.skill-category-desc').textContent = siteData.skills.businessDesc;
+                updateSkillList(skillCards[2].querySelector('.skill-list-new'), siteData.skills.businessList);
+            }
+            
+            // Contact
+            document.querySelector('#contact .section-header h2').textContent = siteData.contact.title;
+            document.querySelector('#contact .contact-content > p').textContent = siteData.contact.desc;
+            document.querySelector('#contact .btn-primary').href = 'mailto:' + siteData.contact.email;
+            const contactBtns = document.querySelectorAll('#contact .btn-secondary');
+            if (contactBtns[0]) contactBtns[0].href = siteData.contact.linkedin;
+            if (contactBtns[1]) contactBtns[1].href = siteData.contact.github;
+            
+            // Render Projects (with images)
+            renderProjectsOnSite();
+            
+            // Render Portfolio (with images)
+            renderPortfolioOnSite();
+            
+            // Theme
+            document.documentElement.style.setProperty('--color-accent', siteData.theme.accent);
+            document.documentElement.style.setProperty('--color-bg', siteData.theme.bg);
+            document.documentElement.style.setProperty('--color-surface', siteData.theme.surface);
+        }
+        
+        // Render projects on the actual site
+        function renderProjectsOnSite() {
+            const projectsContainer = document.querySelector('#projects .container');
+            if (!projectsContainer) return;
+            
+            const header = projectsContainer.querySelector('.section-header');
+            const afterHeader = `
+                ${siteData.projects.map((proj, index) => `
+                    <div class="project-featured ${index % 2 !== 0 ? 'reverse' : ''}">
+                        <div class="project-media">
+                            ${proj.image ? 
+                                `<img src="${proj.image}" style="width: 100%; height: 300px; object-fit: cover; border-radius: 8px; border: 1px solid var(--color-border);" alt="${proj.title}">` :
+                                `<div class="project-media-placeholder" style="background: linear-gradient(135deg, ${getGradientForIndex(index)});">
+                                    <span>${getEmojiForIndex(index)}</span>
+                                    <p>Upload image in admin</p>
+                                </div>`
+                            }
+                        </div>
+                        <div class="project-details">
+                            <div class="project-label">${proj.label}</div>
+                            <h3>${proj.title}</h3>
+                            <div class="project-problem">
+                                <strong>Problem:</strong> ${proj.problem}
+                            </div>
+                            <div class="project-solution">
+                                <strong>Solution:</strong> ${proj.solution}
+                            </div>
+                            <div class="project-tags">
+                                ${proj.tags.split(',').map(tag => `<span class="tag">${tag.trim()}</span>`).join('')}
+                            </div>
+                            <div class="project-results">
+                                ${proj.results.map(r => `
+                                    <div class="result-item">
+                                        <span class="result-number">${r.value}</span>
+                                        <span class="result-label">${r.label}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `).join('')}
+            `;
+            
+            projectsContainer.innerHTML = '';
+            projectsContainer.appendChild(header);
+            projectsContainer.insertAdjacentHTML('beforeend', afterHeader);
+        }
+        
+        // Render portfolio on the actual site
+        function renderPortfolioOnSite() {
+            const portfolioMasonry = document.querySelector('.portfolio-masonry');
+            if (!portfolioMasonry) return;
+            
+            portfolioMasonry.innerHTML = siteData.portfolio.map((item, index) => `
+                <div class="portfolio-piece ${getPortfolioSize(index)}" data-category="${item.category}">
+                    <div class="portfolio-img" style="${item.image ? `background: url(${item.image}) center/cover;` : `background: ${getGradientForCategory(item.category)};`}">
+                        ${!item.image ? `<span class="img-placeholder">${getCategoryEmoji(item.category)}</span>` : ''}
+                    </div>
+                    <div class="portfolio-overlay">
+                        <span class="portfolio-cat">${getCategoryLabel(item.category)}</span>
+                        <h3>${item.title}</h3>
+                        <p>${item.description}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Helper functions for styling
+        function getGradientForIndex(i) {
+            const gradients = [
+                '#1e3a8a 0%, #3b82f6 100%',
+                '#f97316 0%, #fb923c 100%',
+                '#8b5cf6 0%, #a78bfa 100%',
+                '#ec4899 0%, #f472b6 100%',
+                '#10b981 0%, #34d399 100%'
+            ];
+            return gradients[i % gradients.length];
+        }
+        
+        function getEmojiForIndex(i) {
+            const emojis = ['🤖', '🍽️', '🚀', '📸', '⚡'];
+            return emojis[i % emojis.length];
+        }
+        
+        function getPortfolioSize(i) {
+            const sizes = ['tall', '', '', 'wide', '', 'tall', '', '', 'wide', '', '', ''];
+            return sizes[i % sizes.length];
+        }
+        
+        function getGradientForCategory(cat) {
+            const gradients = {
+                car: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)',
+                edit: 'linear-gradient(135deg, #ee0979 0%, #ff6a00 100%)',
+                instagram: 'linear-gradient(135deg, #f5af19 0%, #f12711 100%)'
+            };
+            return gradients[cat] || gradients.car;
+        }
+        
+        function getCategoryEmoji(cat) {
+            const emojis = {car: '📷', edit: '🎨', instagram: '📱'};
+            return emojis[cat] || '📷';
+        }
+        
+        function getCategoryLabel(cat) {
+            const labels = {car: 'Car Shoot', edit: 'Edit', instagram: 'Instagram'};
+            return labels[cat] || 'Car Shoot';
+        }
+        
+        function updateSkillList(ul, skillsString) {
+            if (!ul || !skillsString) return;
+            const skills = skillsString.split(',').map(s => s.trim()).filter(s => s);
+            
+            ul.innerHTML = skills.map(s => {
+                // Check if skill has percentage (format: "Skill:90")
+                const parts = s.split(':');
+                const skillName = parts[0].trim();
+                const skillLevel = parts[1] ? parseInt(parts[1]) : null;
+                
+                if (skillLevel) {
+                    return `
+                        <li class="skill-with-bar">
+                            <div class="skill-bar-header">
+                                <span class="skill-bar-name">${skillName}</span>
+                                <span class="skill-bar-percent">${skillLevel}%</span>
+                            </div>
+                            <div class="skill-bar-track">
+                                <div class="skill-bar-fill" style="--skill-level: ${skillLevel}%"></div>
+                            </div>
+                        </li>
+                    `;
+                } else {
+                    return `<li>${skillName}</li>`;
+                }
+            }).join('');
+            
+            // Animate skill bars after rendering
+            setTimeout(() => animateSkillBars(), 100);
+        }
+        
+        // Populate form fields
+        function populateFormFields() {
+            // General
+            document.getElementById('field-siteTitle').value = siteData.general.siteTitle;
+            document.getElementById('field-logoText').value = siteData.general.logoText;
+            document.getElementById('field-footerText').value = siteData.general.footerText;
+            
+            // Hero
+            document.getElementById('field-heroEyebrow').value = siteData.hero.eyebrow;
+            document.getElementById('field-heroHeadline').value = siteData.hero.headline;
+            document.getElementById('field-heroDescription').value = siteData.hero.description;
+            document.getElementById('field-heroBtnPrimary').value = siteData.hero.btnPrimary;
+            document.getElementById('field-heroBtnSecondary').value = siteData.hero.btnSecondary;
+            
+            // About
+            document.getElementById('field-aboutTitle').value = siteData.about.title;
+            document.getElementById('field-aboutBgTitle').value = siteData.about.bgTitle;
+            document.getElementById('field-aboutBgDesc').value = siteData.about.bgDesc;
+            document.getElementById('field-aboutGoalsTitle').value = siteData.about.goalsTitle;
+            document.getElementById('field-aboutGoalsDesc').value = siteData.about.goalsDesc;
+            
+            // Skills
+            document.getElementById('field-skillsTitle').value = siteData.skills.title;
+            document.getElementById('field-skillsTechDesc').value = siteData.skills.techDesc;
+            document.getElementById('field-skillsTechList').value = siteData.skills.techList;
+            document.getElementById('field-skillsCreativeDesc').value = siteData.skills.creativeDesc;
+            document.getElementById('field-skillsCreativeList').value = siteData.skills.creativeList;
+            document.getElementById('field-skillsBusinessDesc').value = siteData.skills.businessDesc;
+            document.getElementById('field-skillsBusinessList').value = siteData.skills.businessList;
+            
+            // Contact
+            document.getElementById('field-contactTitle').value = siteData.contact.title;
+            document.getElementById('field-contactDesc').value = siteData.contact.desc;
+            document.getElementById('field-contactEmail').value = siteData.contact.email;
+            document.getElementById('field-contactLinkedIn').value = siteData.contact.linkedin;
+            document.getElementById('field-contactGitHub').value = siteData.contact.github;
+            
+            // Theme
+            document.getElementById('field-accentColor').value = siteData.theme.accent;
+            document.getElementById('field-bgColor').value = siteData.theme.bg;
+            document.getElementById('field-surfaceColor').value = siteData.theme.surface;
+            document.getElementById('accentColorValue').textContent = siteData.theme.accent;
+            document.getElementById('bgColorValue').textContent = siteData.theme.bg;
+            document.getElementById('surfaceColorValue').textContent = siteData.theme.surface;
+        }
+        
+        // Collect form data
+        function collectFormData() {
+            // General
+            siteData.general.siteTitle = document.getElementById('field-siteTitle').value;
+            siteData.general.logoText = document.getElementById('field-logoText').value;
+            siteData.general.footerText = document.getElementById('field-footerText').value;
+            
+            // Hero
+            siteData.hero.eyebrow = document.getElementById('field-heroEyebrow').value;
+            siteData.hero.headline = document.getElementById('field-heroHeadline').value;
+            siteData.hero.description = document.getElementById('field-heroDescription').value;
+            siteData.hero.btnPrimary = document.getElementById('field-heroBtnPrimary').value;
+            siteData.hero.btnSecondary = document.getElementById('field-heroBtnSecondary').value;
+            
+            // About
+            siteData.about.title = document.getElementById('field-aboutTitle').value;
+            siteData.about.bgTitle = document.getElementById('field-aboutBgTitle').value;
+            siteData.about.bgDesc = document.getElementById('field-aboutBgDesc').value;
+            siteData.about.goalsTitle = document.getElementById('field-aboutGoalsTitle').value;
+            siteData.about.goalsDesc = document.getElementById('field-aboutGoalsDesc').value;
+            
+            // Skills
+            siteData.skills.title = document.getElementById('field-skillsTitle').value;
+            siteData.skills.techDesc = document.getElementById('field-skillsTechDesc').value;
+            siteData.skills.techList = document.getElementById('field-skillsTechList').value;
+            siteData.skills.creativeDesc = document.getElementById('field-skillsCreativeDesc').value;
+            siteData.skills.creativeList = document.getElementById('field-skillsCreativeList').value;
+            siteData.skills.businessDesc = document.getElementById('field-skillsBusinessDesc').value;
+            siteData.skills.businessList = document.getElementById('field-skillsBusinessList').value;
+            
+            // Contact
+            siteData.contact.title = document.getElementById('field-contactTitle').value;
+            siteData.contact.desc = document.getElementById('field-contactDesc').value;
+            siteData.contact.email = document.getElementById('field-contactEmail').value;
+            siteData.contact.linkedin = document.getElementById('field-contactLinkedIn').value;
+            siteData.contact.github = document.getElementById('field-contactGitHub').value;
+            
+            // Theme
+            siteData.theme.accent = document.getElementById('field-accentColor').value;
+            siteData.theme.bg = document.getElementById('field-bgColor').value;
+            siteData.theme.surface = document.getElementById('field-surfaceColor').value;
+        }
+        
+        // Save all changes
+        function saveAllChanges() {
+            collectFormData();
+            saveData();
+            applyDataToSite();
+            reinitializeFilters(); // Re-apply filter functionality
+            
+            const status = document.getElementById('saveStatus');
+            status.textContent = '✓ Changes saved!';
+            setTimeout(() => status.textContent = '', 3000);
+        }
+        
+        // Reinitialize portfolio filters after rendering
+        function reinitializeFilters() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const portfolioPieces = document.querySelectorAll('.portfolio-piece');
+            
+            filterBtns.forEach(btn => {
+                btn.replaceWith(btn.cloneNode(true)); // Remove old listeners
+            });
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    const filter = btn.dataset.filter;
+                    
+                    document.querySelectorAll('.portfolio-piece').forEach(piece => {
+                        if (filter === 'all' || piece.dataset.category === filter) {
+                            piece.classList.remove('hidden');
+                            piece.style.animation = 'fadeIn 0.4s ease forwards';
+                        } else {
+                            piece.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+        }
+        
+        // Login functions
+        function openAdminLogin() {
+            document.getElementById('adminOverlay').classList.add('active');
+            document.getElementById('adminPassword').focus();
+        }
+        
+        function attemptLogin() {
+            const input = document.getElementById('adminPassword').value;
+            const savedPassword = localStorage.getItem(PASSWORD_KEY) || DEFAULT_PASSWORD;
+            
+            if (input === savedPassword) {
+                openAdminPanel();
+                document.getElementById('adminPassword').value = '';
+                document.getElementById('loginError').textContent = '';
+            } else {
+                document.getElementById('loginError').textContent = 'Incorrect password';
+            }
+        }
+        
+        function closeAdmin() {
+            document.getElementById('adminPanel').classList.remove('active');
+        }
+        
+        function changePassword() {
+            const newPass = prompt('Enter new password:');
+            if (newPass && newPass.length >= 4) {
+                localStorage.setItem(PASSWORD_KEY, newPass);
+                alert('Password changed successfully!');
+            } else if (newPass) {
+                alert('Password must be at least 4 characters');
+            }
+        }
+        
+        function exportData() {
+            const dataStr = JSON.stringify(siteData, null, 2);
+            const blob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'portfolio-data.json';
+            a.click();
+        }
+        
+        // Admin navigation
+        document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.admin-nav-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+                
+                btn.classList.add('active');
+                const section = btn.dataset.section;
+                document.getElementById('section-' + section).classList.add('active');
+            });
+        });
+        
+        // Color picker updates
+        document.getElementById('field-accentColor').addEventListener('input', (e) => {
+            document.getElementById('accentColorValue').textContent = e.target.value;
+        });
+        document.getElementById('field-bgColor').addEventListener('input', (e) => {
+            document.getElementById('bgColorValue').textContent = e.target.value;
+        });
+        document.getElementById('field-surfaceColor').addEventListener('input', (e) => {
+            document.getElementById('surfaceColorValue').textContent = e.target.value;
+        });
+        
+        // Enter key for login
+        document.getElementById('adminPassword').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') attemptLogin();
+        });
+        
+        // Keyboard shortcut: Ctrl+Shift+A
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+                e.preventDefault();
+                openAdminLogin();
+            }
+        });
+        
+        // Simple fade-in on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .project-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+        
+        // Portfolio Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioPieces = document.querySelectorAll('.portfolio-piece');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filter = btn.dataset.filter;
+                
+                portfolioPieces.forEach(piece => {
+                    if (filter === 'all' || piece.dataset.category === filter) {
+                        piece.classList.remove('hidden');
+                        piece.style.animation = 'fadeIn 0.4s ease forwards';
+                    } else {
+                        piece.classList.add('hidden');
+                    }
+                });
+            });
+        });
+        
+        // ==================== DYNAMIC ITEM MANAGEMENT ====================
+        
+        // Experience Items
+        function renderExperienceItems() {
+            const container = document.getElementById('experienceItems');
+            container.innerHTML = siteData.experience.map((exp, index) => `
+                <div class="admin-card">
+                    <h4>Experience ${index + 1} 
+                        <button onclick="removeExperienceItem(${index})" class="admin-btn-remove">Remove</button>
+                    </h4>
+                    <div class="admin-field">
+                        <label>Date Range</label>
+                        <input type="text" class="admin-input" value="${exp.date}" 
+                            onchange="siteData.experience[${index}].date = this.value">
+                    </div>
+                    <div class="admin-field">
+                        <label>Job Title</label>
+                        <input type="text" class="admin-input" value="${exp.title}" 
+                            onchange="siteData.experience[${index}].title = this.value">
+                    </div>
+                    <div class="admin-field">
+                        <label>Company</label>
+                        <input type="text" class="admin-input" value="${exp.company}" 
+                            onchange="siteData.experience[${index}].company = this.value">
+                    </div>
+                    <div class="admin-field">
+                        <label>Description</label>
+                        <textarea class="admin-textarea" 
+                            onchange="siteData.experience[${index}].description = this.value">${exp.description}</textarea>
+                    </div>
+                    <div class="admin-field">
+                        <label>Tags (comma-separated)</label>
+                        <input type="text" class="admin-input" value="${exp.tags}" 
+                            onchange="siteData.experience[${index}].tags = this.value">
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function addExperienceItem() {
+            siteData.experience.push({
+                date: 'Month Year - Present',
+                title: 'Job Title',
+                company: 'Company Name',
+                description: 'Description of your role and achievements...',
+                tags: 'Skill1, Skill2, Skill3'
+            });
+            renderExperienceItems();
+        }
+        
+        function removeExperienceItem(index) {
+            if (confirm('Remove this experience?')) {
+                siteData.experience.splice(index, 1);
+                renderExperienceItems();
+            }
+        }
+        
+        // Project Items
+        function renderProjectItems() {
+            const container = document.getElementById('projectItems');
+            container.innerHTML = siteData.projects.map((proj, index) => `
+                <div class="admin-card">
+                    <h4>Project ${index + 1} 
+                        <button onclick="removeProjectItem(${index})" class="admin-btn-remove">Remove</button>
+                    </h4>
+                    <div class="admin-field">
+                        <label>Label (e.g., Flagship Project)</label>
+                        <input type="text" class="admin-input" value="${proj.label}" 
+                            onchange="siteData.projects[${index}].label = this.value">
+                    </div>
+                    <div class="admin-field">
+                        <label>Project Title</label>
+                        <input type="text" class="admin-input" value="${proj.title}" 
+                            onchange="siteData.projects[${index}].title = this.value">
+                    </div>
+                    <div class="admin-field">
+                        <label>Problem Statement</label>
+                        <textarea class="admin-textarea" 
+                            onchange="siteData.projects[${index}].problem = this.value">${proj.problem}</textarea>
+                    </div>
+                    <div class="admin-field">
+                        <label>Solution</label>
+                        <textarea class="admin-textarea" 
+                            onchange="siteData.projects[${index}].solution = this.value">${proj.solution}</textarea>
+                    </div>
+                    <div class="admin-field">
+                        <label>Tech Stack (comma-separated)</label>
+                        <input type="text" class="admin-input" value="${proj.tags}" 
+                            onchange="siteData.projects[${index}].tags = this.value">
+                    </div>
+                    <div class="admin-field">
+                        <label>Result 1 - Value</label>
+                        <input type="text" class="admin-input" value="${proj.results[0]?.value || ''}" 
+                            onchange="if(!siteData.projects[${index}].results[0]) siteData.projects[${index}].results[0] = {}; siteData.projects[${index}].results[0].value = this.value">
+                    </div>
+                    <div class="admin-field">
+                        <label>Result 1 - Label</label>
+                        <input type="text" class="admin-input" value="${proj.results[0]?.label || ''}" 
+                            onchange="if(!siteData.projects[${index}].results[0]) siteData.projects[${index}].results[0] = {}; siteData.projects[${index}].results[0].label = this.value">
+                    </div>
+                    <div class="admin-field">
+                        <label>Result 2 - Value</label>
+                        <input type="text" class="admin-input" value="${proj.results[1]?.value || ''}" 
+                            onchange="if(!siteData.projects[${index}].results[1]) siteData.projects[${index}].results[1] = {}; siteData.projects[${index}].results[1].value = this.value">
+                    </div>
+                    <div class="admin-field">
+                        <label>Result 2 - Label</label>
+                        <input type="text" class="admin-input" value="${proj.results[1]?.label || ''}" 
+                            onchange="if(!siteData.projects[${index}].results[1]) siteData.projects[${index}].results[1] = {}; siteData.projects[${index}].results[1].label = this.value">
+                    </div>
+                    <div class="admin-field">
+                        <label>Result 3 - Value</label>
+                        <input type="text" class="admin-input" value="${proj.results[2]?.value || ''}" 
+                            onchange="if(!siteData.projects[${index}].results[2]) siteData.projects[${index}].results[2] = {}; siteData.projects[${index}].results[2].value = this.value">
+                    </div>
+                    <div class="admin-field">
+                        <label>Result 3 - Label</label>
+                        <input type="text" class="admin-input" value="${proj.results[2]?.label || ''}" 
+                            onchange="if(!siteData.projects[${index}].results[2]) siteData.projects[${index}].results[2] = {}; siteData.projects[${index}].results[2].label = this.value">
+                    </div>
+                    <div class="admin-field">
+                        <label>Project Image (Upload)</label>
+                        <input type="file" accept="image/*" class="admin-input" 
+                            onchange="uploadProjectImage(${index}, this)">
+                        ${proj.image ? '<p style="color: #10b981; font-size: 12px;">✓ Image uploaded</p>' : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function addProjectItem() {
+            siteData.projects.push({
+                label: 'Project Category',
+                title: 'Project Name',
+                problem: 'What problem does this solve?',
+                solution: 'How did you solve it?',
+                tags: 'Tech1, Tech2, Tech3',
+                results: [
+                    {value: 'X', label: 'Metric 1'},
+                    {value: 'X', label: 'Metric 2'},
+                    {value: 'X', label: 'Metric 3'}
+                ],
+                image: ''
+            });
+            renderProjectItems();
+        }
+        
+        function removeProjectItem(index) {
+            if (confirm('Remove this project?')) {
+                siteData.projects.splice(index, 1);
+                renderProjectItems();
+            }
+        }
+        
+        function uploadProjectImage(index, input) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    siteData.projects[index].image = e.target.result;
+                    renderProjectItems();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        // Achievement Items
+        function renderAchievementItems() {
+            const container = document.getElementById('achievementItems');
+            container.innerHTML = siteData.achievements.map((ach, index) => `
+                <div class="admin-card">
+                    <h4>Achievement ${index + 1} 
+                        <button onclick="removeAchievementItem(${index})" class="admin-btn-remove">Remove</button>
+                    </h4>
+                    <div class="admin-field">
+                        <label>Icon (Emoji)</label>
+                        <input type="text" class="admin-input" value="${ach.icon}" 
+                            onchange="siteData.achievements[${index}].icon = this.value">
+                    </div>
+                    <div class="admin-field">
+                        <label>Title</label>
+                        <input type="text" class="admin-input" value="${ach.title}" 
+                            onchange="siteData.achievements[${index}].title = this.value">
+                    </div>
+                    <div class="admin-field">
+                        <label>Position/Award</label>
+                        <input type="text" class="admin-input" value="${ach.position}" 
+                            onchange="siteData.achievements[${index}].position = this.value">
+                    </div>
+                    <div class="admin-field">
+                        <label>Description</label>
+                        <textarea class="admin-textarea" 
+                            onchange="siteData.achievements[${index}].description = this.value">${ach.description}</textarea>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function addAchievementItem() {
+            siteData.achievements.push({
+                icon: '🏆',
+                title: 'Achievement Title',
+                position: 'Award/Position - Year',
+                description: 'Description of your achievement...'
+            });
+            renderAchievementItems();
+        }
+        
+        function removeAchievementItem(index) {
+            if (confirm('Remove this achievement?')) {
+                siteData.achievements.splice(index, 1);
+                renderAchievementItems();
+            }
+        }
+        
+        // Portfolio Items
+        function renderPortfolioItems() {
+            const container = document.getElementById('portfolioItems');
+            container.innerHTML = siteData.portfolio.map((item, index) => `
+                <div class="admin-card">
+                    <h4>Portfolio Item ${index + 1} 
+                        <button onclick="removePortfolioItem(${index})" class="admin-btn-remove">Remove</button>
+                    </h4>
+                    <div class="admin-field">
+                        <label>Category</label>
+                        <select class="admin-input" onchange="siteData.portfolio[${index}].category = this.value">
+                            <option value="car" ${item.category === 'car' ? 'selected' : ''}>Car Shoot</option>
+                            <option value="edit" ${item.category === 'edit' ? 'selected' : ''}>Edit</option>
+                            <option value="instagram" ${item.category === 'instagram' ? 'selected' : ''}>Instagram</option>
+                        </select>
+                    </div>
+                    <div class="admin-field">
+                        <label>Title</label>
+                        <input type="text" class="admin-input" value="${item.title}" 
+                            onchange="siteData.portfolio[${index}].title = this.value">
+                    </div>
+                    <div class="admin-field">
+                        <label>Description</label>
+                        <input type="text" class="admin-input" value="${item.description}" 
+                            onchange="siteData.portfolio[${index}].description = this.value">
+                    </div>
+                    <div class="admin-field">
+                        <label>Image (Upload)</label>
+                        <input type="file" accept="image/*" class="admin-input" 
+                            onchange="uploadPortfolioImage(${index}, this)">
+                        ${item.image ? '<p style="color: #10b981; font-size: 12px;">✓ Image uploaded</p>' : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function addPortfolioItem() {
+            siteData.portfolio.push({
+                category: 'car',
+                title: 'Portfolio Title',
+                description: 'Brief description',
+                image: ''
+            });
+            renderPortfolioItems();
+        }
+        
+        function removePortfolioItem(index) {
+            if (confirm('Remove this portfolio item?')) {
+                siteData.portfolio.splice(index, 1);
+                renderPortfolioItems();
+            }
+        }
+        
+        function uploadPortfolioImage(index, input) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    siteData.portfolio[index].image = e.target.result;
+                    renderPortfolioItems();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        // Blog Items
+        function renderBlogItems() {
+            const container = document.getElementById('blogItems');
+            container.innerHTML = siteData.blog.map((post, index) => `
+                <div class="admin-card">
+                    <h4>Blog Post ${index + 1} 
+                        <button onclick="removeBlogItem(${index})" class="admin-btn-remove">Remove</button>
+                    </h4>
+                    <div class="admin-field">
+                        <label>Date</label>
+                        <input type="text" class="admin-input" value="${post.date}" 
+                            onchange="siteData.blog[${index}].date = this.value">
+                    </div>
+                    <div class="admin-field">
+                        <label>Category</label>
+                        <input type="text" class="admin-input" value="${post.category}" 
+                            onchange="siteData.blog[${index}].category = this.value">
+                    </div>
+                    <div class="admin-field">
+                        <label>Title</label>
+                        <input type="text" class="admin-input" value="${post.title}" 
+                            onchange="siteData.blog[${index}].title = this.value">
+                    </div>
+                    <div class="admin-field">
+                        <label>Excerpt</label>
+                        <textarea class="admin-textarea" 
+                            onchange="siteData.blog[${index}].excerpt = this.value">${post.excerpt}</textarea>
+                    </div>
+                    <div class="admin-field">
+                        <label>Link</label>
+                        <input type="text" class="admin-input" value="${post.link}" 
+                            onchange="siteData.blog[${index}].link = this.value">
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function addBlogItem() {
+            siteData.blog.push({
+                date: 'Month Day, Year',
+                category: 'Category',
+                title: 'Blog Post Title',
+                excerpt: 'Brief excerpt of your blog post...',
+                link: '#'
+            });
+            renderBlogItems();
+        }
+        
+        function removeBlogItem(index) {
+            if (confirm('Remove this blog post?')) {
+                siteData.blog.splice(index, 1);
+                renderBlogItems();
+            }
+        }
+        
+        // Certification Items
+        function renderCertificationItems() {
+            const container = document.getElementById('certificationItems');
+            container.innerHTML = siteData.certifications.map((cert, index) => `
+                <div class="admin-card">
+                    <h4>Certification ${index + 1} 
+                        <button onclick="removeCertificationItem(${index})" class="admin-btn-remove">Remove</button>
+                    </h4>
+                    <div class="admin-field">
+                        <label>Icon (Emoji)</label>
+                        <input type="text" class="admin-input" value="${cert.icon}" 
+                            onchange="siteData.certifications[${index}].icon = this.value">
+                    </div>
+                    <div class="admin-field">
+                        <label>Certification Title</label>
+                        <input type="text" class="admin-input" value="${cert.title}" 
+                            onchange="siteData.certifications[${index}].title = this.value">
+                    </div>
+                    <div class="admin-field">
+                        <label>Issuer</label>
+                        <input type="text" class="admin-input" value="${cert.issuer}" 
+                            onchange="siteData.certifications[${index}].issuer = this.value">
+                    </div>
+                    <div class="admin-field">
+                        <label>Date</label>
+                        <input type="text" class="admin-input" value="${cert.date}" 
+                            onchange="siteData.certifications[${index}].date = this.value">
+                    </div>
+                    <div class="admin-field">
+                        <label>Description</label>
+                        <textarea class="admin-textarea" 
+                            onchange="siteData.certifications[${index}].description = this.value">${cert.description}</textarea>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function addCertificationItem() {
+            siteData.certifications.push({
+                icon: '📜',
+                title: 'Certification Title',
+                issuer: 'Issuer Name',
+                date: 'Completed: Month Year',
+                description: 'Brief description of what you learned...'
+            });
+            renderCertificationItems();
+        }
+        
+        function removeCertificationItem(index) {
+            if (confirm('Remove this certification?')) {
+                siteData.certifications.splice(index, 1);
+                renderCertificationItems();
+            }
+        }
+        
+        // Testimonial Items
+        function renderTestimonialItems() {
+            const container = document.getElementById('testimonialItems');
+            container.innerHTML = siteData.testimonials.map((test, index) => `
+                <div class="admin-card">
+                    <h4>Testimonial ${index + 1} 
+                        <button onclick="removeTestimonialItem(${index})" class="admin-btn-remove">Remove</button>
+                    </h4>
+                    <div class="admin-field">
+                        <label>Quote</label>
+                        <textarea class="admin-textarea" 
+                            onchange="siteData.testimonials[${index}].quote = this.value">${test.quote}</textarea>
+                    </div>
+                    <div class="admin-field">
+                        <label>Author Name</label>
+                        <input type="text" class="admin-input" value="${test.authorName}" 
+                            onchange="siteData.testimonials[${index}].authorName = this.value">
+                    </div>
+                    <div class="admin-field">
+                        <label>Author Role</label>
+                        <input type="text" class="admin-input" value="${test.authorRole}" 
+                            onchange="siteData.testimonials[${index}].authorRole = this.value">
+                    </div>
+                    <div class="admin-field">
+                        <label>Avatar (Emoji)</label>
+                        <input type="text" class="admin-input" value="${test.authorAvatar}" 
+                            onchange="siteData.testimonials[${index}].authorAvatar = this.value">
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function addTestimonialItem() {
+            siteData.testimonials.push({
+                quote: 'Write the testimonial text here...',
+                authorName: 'Person Name',
+                authorRole: 'Their Role/Position',
+                authorAvatar: '👤'
+            });
+            renderTestimonialItems();
+        }
+        
+        function removeTestimonialItem(index) {
+            if (confirm('Remove this testimonial?')) {
+                siteData.testimonials.splice(index, 1);
+                renderTestimonialItems();
+            }
+        }
+        
+        // Apply section visibility
+        function applySectionVisibility() {
+            Object.keys(siteData.visibility).forEach(section => {
+                const element = document.getElementById(section);
+                if (element) {
+                    if (siteData.visibility[section]) {
+                        element.classList.remove('section-hidden');
+                        element.classList.add('section-visible');
+                    } else {
+                        element.classList.remove('section-visible');
+                        element.classList.add('section-hidden');
+                    }
+                }
+            });
+        }
+        
+        // Scroll Progress Bar
+        function updateScrollProgress() {
+            const scrollProgress = document.getElementById('scrollProgress');
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const progress = (scrollTop / scrollHeight) * 100;
+            scrollProgress.style.width = progress + '%';
+        }
+        
+        window.addEventListener('scroll', updateScrollProgress);
+        
+        // Custom Cursor
+        const cursor = document.getElementById('customCursor');
+        const cursorDot = document.getElementById('customCursorDot');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            cursorDot.style.left = e.clientX + 'px';
+            cursorDot.style.top = e.clientY + 'px';
+            
+            if (!cursor.classList.contains('active')) {
+                cursor.classList.add('active');
+                cursorDot.classList.add('active');
+            }
+        });
+        
+        // Add hover effect to interactive elements
+        const interactiveElements = document.querySelectorAll('a, button, .card, .filter-btn, .portfolio-piece');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        });
+        
+        // Contact Form Submission
+        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formStatus = document.getElementById('formStatus');
+            const form = e.target;
+            const formData = new FormData(form);
+            
+            formStatus.textContent = 'Sending...';
+            formStatus.className = 'form-status';
+            
+            try {
+                // If formService URL is set, use it
+                if (siteData.contact.formService && siteData.contact.formService !== 'https://formspree.io/f/YOUR_FORM_ID') {
+                    const response = await fetch(siteData.contact.formService, {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+                    
+                    if (response.ok) {
+                        formStatus.textContent = '✓ Message sent successfully!';
+                        formStatus.className = 'form-status success';
+                        form.reset();
+                    } else {
+                        throw new Error('Form submission failed');
+                    }
+                } else {
+                    // Fallback: just show success (no actual sending)
+                    setTimeout(() => {
+                        formStatus.textContent = '✓ Message received! (Configure form service in admin for real submissions)';
+                        formStatus.className = 'form-status success';
+                        form.reset();
+                    }, 1000);
+                }
+            } catch (error) {
+                formStatus.textContent = '✗ Failed to send. Please try emailing directly.';
+                formStatus.className = 'form-status error';
+            }
+        });
+        
+        // Resume Download
+        document.getElementById('downloadResumeBtn').addEventListener('click', () => {
+            if (siteData.resumeURL) {
+                window.open(siteData.resumeURL, '_blank');
+            } else {
+                alert('Resume not uploaded yet. Upload your resume in the admin panel (Contact section).');
+            }
+        });
+        
+        // Initialize
+        loadData();
+        applySectionVisibility();
+        updateNavVisibility();
+        
+        // When admin panel opens, render dynamic items
+        function openAdminPanel() {
+            document.getElementById('adminOverlay').classList.remove('active');
+            document.getElementById('adminPanel').classList.add('active');
+            populateFormFields();
+            renderExperienceItems();
+            renderProjectItems();
+            renderAchievementItems();
+            renderPortfolioItems();
+            renderBlogItems();
+            renderCertificationItems();
+            renderTestimonialItems();
+            
+            // Populate visibility checkboxes
+            Object.keys(siteData.visibility).forEach(section => {
+                const checkbox = document.getElementById('visibility-' + section);
+                if (checkbox) {
+                    checkbox.checked = siteData.visibility[section];
+                    // Remove old listeners by cloning
+                    const newCheckbox = checkbox.cloneNode(true);
+                    checkbox.parentNode.replaceChild(newCheckbox, checkbox);
+                    newCheckbox.checked = siteData.visibility[section];
+                    newCheckbox.addEventListener('change', (e) => {
+                        siteData.visibility[section] = e.target.checked;
+                    });
+                }
+            });
+        }
+        
+        // ==================== NAV VISIBILITY SYNC ====================
+        function updateNavVisibility() {
+            Object.keys(siteData.visibility).forEach(section => {
+                // Update desktop nav
+                const desktopNavItem = document.querySelector(`.nav-links li[data-nav="${section}"]`);
+                if (desktopNavItem) {
+                    if (siteData.visibility[section]) {
+                        desktopNavItem.classList.remove('nav-hidden');
+                    } else {
+                        desktopNavItem.classList.add('nav-hidden');
+                    }
+                }
+                
+                // Update mobile nav
+                const mobileNavItem = document.querySelector(`.mobile-nav-links li[data-nav="${section}"]`);
+                if (mobileNavItem) {
+                    if (siteData.visibility[section]) {
+                        mobileNavItem.classList.remove('nav-hidden');
+                    } else {
+                        mobileNavItem.classList.add('nav-hidden');
+                    }
+                }
+            });
+        }
+        
+        // Override saveAllChanges to include nav visibility
+        const originalSaveAllChanges = saveAllChanges;
+        saveAllChanges = function() {
+            collectFormData();
+            saveData();
+            applyDataToSite();
+            applySectionVisibility();
+            updateNavVisibility();
+            reinitializeFilters();
+            
+            const status = document.getElementById('saveStatus');
+            status.textContent = '✓ Changes saved!';
+            setTimeout(() => status.textContent = '', 3000);
+        };
+        
+        // ==================== HAMBURGER MENU ====================
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+        });
+        
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+        
+        // ==================== DARK/LIGHT MODE TOGGLE ====================
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('.theme-icon');
+        
+        // Load saved theme
+        const savedTheme = localStorage.getItem('portfolioTheme');
+        if (savedTheme === 'light') {
+            document.body.classList.add('light-mode');
+            themeIcon.textContent = '☀️';
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            themeIcon.textContent = isLight ? '☀️' : '🌙';
+            localStorage.setItem('portfolioTheme', isLight ? 'light' : 'dark');
+        });
+        
+        // ==================== PROJECT MODAL ====================
+        const projectModal = document.getElementById('projectModal');
+        const modalClose = document.getElementById('modalClose');
+        const modalBody = document.getElementById('modalBody');
+        
+        function openProjectModal(index) {
+            const proj = siteData.projects[index];
+            if (!proj) return;
+            
+            modalBody.innerHTML = `
+                ${proj.image ? 
+                    `<img src="${proj.image}" class="modal-image" alt="${proj.title}">` :
+                    `<div class="modal-placeholder" style="background: linear-gradient(135deg, ${getGradientForIndex(index)});">${getEmojiForIndex(index)}</div>`
+                }
+                <div class="modal-label">${proj.label}</div>
+                <h2 class="modal-title">${proj.title}</h2>
+                
+                <div class="modal-section">
+                    <h4>🎯 The Problem</h4>
+                    <p>${proj.problem}</p>
+                </div>
+                
+                <div class="modal-section">
+                    <h4>💡 The Solution</h4>
+                    <p>${proj.solution}</p>
+                </div>
+                
+                <div class="modal-tags">
+                    ${proj.tags.split(',').map(tag => `<span class="tag">${tag.trim()}</span>`).join('')}
+                </div>
+                
+                <div class="modal-results">
+                    ${proj.results.map(r => `
+                        <div class="modal-result">
+                            <div class="modal-result-value">${r.value}</div>
+                            <div class="modal-result-label">${r.label}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            projectModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        modalClose.addEventListener('click', () => {
+            projectModal.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+        
+        projectModal.addEventListener('click', (e) => {
+            if (e.target === projectModal) {
+                projectModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+        
+        // ESC key to close modal
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && projectModal.classList.contains('active')) {
+                projectModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+        
+        // Update renderProjectsOnSite to add click handlers
+        const originalRenderProjects = renderProjectsOnSite;
+        renderProjectsOnSite = function() {
+            const projectsContainer = document.querySelector('#projects .container');
+            if (!projectsContainer) return;
+            
+            const header = projectsContainer.querySelector('.section-header');
+            const headerHTML = header ? header.outerHTML : '';
+            
+            const afterHeader = `
+                ${siteData.projects.map((proj, index) => `
+                    <div class="project-featured ${index % 2 !== 0 ? 'reverse' : ''}" data-project-index="${index}" style="cursor: pointer;">
+                        <div class="project-media">
+                            ${proj.image ? 
+                                `<img src="${proj.image}" style="width: 100%; height: 300px; object-fit: cover; border-radius: 8px; border: 1px solid var(--color-border);" alt="${proj.title}">` :
+                                `<div class="project-media-placeholder" style="background: linear-gradient(135deg, ${getGradientForIndex(index)});">
+                                    <span>${getEmojiForIndex(index)}</span>
+                                    <p>Click for details</p>
+                                </div>`
+                            }
+                        </div>
+                        <div class="project-details">
+                            <div class="project-label">${proj.label}</div>
+                            <h3>${proj.title}</h3>
+                            <div class="project-problem">
+                                <strong>Problem:</strong> ${proj.problem}
+                            </div>
+                            <div class="project-solution">
+                                <strong>Solution:</strong> ${proj.solution}
+                            </div>
+                            <div class="project-tags">
+                                ${proj.tags.split(',').map(tag => `<span class="tag">${tag.trim()}</span>`).join('')}
+                            </div>
+                            <div class="project-results">
+                                ${proj.results.map(r => `
+                                    <div class="result-item">
+                                        <span class="result-number">${r.value}</span>
+                                        <span class="result-label">${r.label}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <button class="btn btn-secondary" style="margin-top: 16px;" onclick="event.stopPropagation(); openProjectModal(${index});">View Details →</button>
+                        </div>
+                    </div>
+                `).join('')}
+            `;
+            
+            projectsContainer.innerHTML = headerHTML + afterHeader;
+            
+            // Add click handlers to project cards
+            document.querySelectorAll('.project-featured').forEach(card => {
+                card.addEventListener('click', () => {
+                    const index = parseInt(card.dataset.projectIndex);
+                    openProjectModal(index);
+                });
+            });
+        };
+        
+        // Re-render projects with new functionality
+        renderProjectsOnSite();
+        
+        // ==================== SKILL BARS ANIMATION ====================
+        function animateSkillBars() {
+            const skillBars = document.querySelectorAll('.skill-bar-fill');
+            skillBars.forEach(bar => {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            bar.classList.add('animated');
+                            observer.unobserve(bar);
+                        }
+                    });
+                }, { threshold: 0.5 });
+                observer.observe(bar);
+            });
+        }
+        
+        // Call on load
+        animateSkillBars();
+    </script>
+</body>
+</html>
